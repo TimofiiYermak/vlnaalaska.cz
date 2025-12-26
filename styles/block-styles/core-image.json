@@ -1,0 +1,9 @@
+{
+  "block": "core/image",
+  "styles": [
+    { "name": "bk-box-shadow", "label": "Box Shadow" },
+    { "name": "bk-box-shadow-medium", "label": "Box Shadow Medium" },
+    { "name": "bk-box-shadow-larger", "label": "Box Shadow Large" },
+    { "name": "bk-box-shadow-hover", "label": "Box Shadow on Hover" }
+  ]
+}

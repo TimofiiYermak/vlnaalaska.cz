@@ -1,0 +1,6 @@
+{
+  "block": "woocommerce/product",
+  "styles": [
+    { "name": "vlna-product-card", "label": "Vlna Product Card" }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "block": "core/button",
+  "styles": [
+    { "name": "bk-button-secondary", "label": "Secondary" }
+  ]
+}

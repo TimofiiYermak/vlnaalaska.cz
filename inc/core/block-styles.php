@@ -6,6 +6,7 @@
  * @link https://developer.wordpress.org/reference/functions/register_block_style/
  * @package Vlna a laska
  * @since 1.0.1
+ * @changed 1.0.6 JSON-driven registration of block styles (styles/block-styles)
  */
 
 declare(strict_types=1);
@@ -18,6 +19,7 @@ declare(strict_types=1);
  * @return void
  *
  * @since 1.0.1
+ * @changed 1.0.6 Now loads styles from styles/block-styles/*.json; PHP fallback removed
  */
 function vlna_a_laska_register_block_styles(): void
 {
@@ -25,47 +27,35 @@ function vlna_a_laska_register_block_styles(): void
 		return;
 	}
 
-	// PHP 8.4: используем readonly свойства для оптимизации
-	$styles = [
-		// Box shadow styles для различных блоков
-		'core/columns' => [
-			'bk-box-shadow' => __('Box Shadow', 'vlna-a-laska'),
-			'bk-box-shadow-hover' => __('Box Shadow on Hover', 'vlna-a-laska'),
-		],
-		'core/column' => [
-			'bk-box-shadow' => __('Box Shadow', 'vlna-a-laska'),
-			'bk-box-shadow-medium' => __('Box Shadow Medium', 'vlna-a-laska'),
-			'bk-box-shadow-large' => __('Box Shadow Large', 'vlna-a-laska'),
-			'bk-box-shadow-hover' => __('Box Shadow on Hover', 'vlna-a-laska'),
-		],
-		'core/group' => [
-			'bk-box-shadow' => __('Box Shadow', 'vlna-a-laska'),
-			'bk-box-shadow-medium' => __('Box Shadow Medium', 'vlna-a-laska'),
-			'bk-box-shadow-large' => __('Box Shadow Larger', 'vlna-a-laska'),
-			'bk-box-shadow-hover' => __('Box Shadow on Hover', 'vlna-a-laska'),
-		],
-		'core/image' => [
-			'bk-box-shadow' => __('Box Shadow', 'vlna-a-laska'),
-			'bk-box-shadow-medium' => __('Box Shadow Medium', 'vlna-a-laska'),
-			'bk-box-shadow-larger' => __('Box Shadow Large', 'vlna-a-laska'),
-			'bk-box-shadow-hover' => __('Box Shadow on Hover', 'vlna-a-laska'),
-		],
-		'core/button' => [
-			'bk-button-secondary' => __('Secondary', 'vlna-a-laska'),
-		],
-	];
+	// Prefer block-style JSON files from theme: styles/block-styles/*.json
+	$json_dir = vlna_theme_path('styles/block-styles');
+	$loaded = false;
 
-	foreach ($styles as $block => $block_styles) {
-		foreach ($block_styles as $style_name => $label) {
-			register_block_style(
-				$block,
-				[
-					'name' => $style_name,
-					'label' => $label,
-				]
-			);
+	if (is_dir($json_dir)) {
+		$files = glob($json_dir . '/*.json');
+		if ($files) {
+			foreach ($files as $file) {
+				$content = file_get_contents($file);
+				if (! $content) {
+					continue;
+				}
+				$data = json_decode($content, true);
+				if (! is_array($data) || empty($data['block']) || empty($data['styles'])) {
+					continue;
+				}
+				$block = (string) $data['block'];
+				foreach ($data['styles'] as $s) {
+					if (empty($s['name']) || empty($s['label'])) {
+						continue;
+					}
+					register_block_style($block, ['name' => (string) $s['name'], 'label' => (string) $s['label']]);
+				}
+				$loaded = true;
+			}
 		}
 	}
+
+	// Only JSON-driven registration is used; if no JSON files present, do nothing.
 }
 
 add_action('init', 'vlna_a_laska_register_block_styles');

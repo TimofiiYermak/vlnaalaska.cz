@@ -5,6 +5,7 @@
  *
  * @package Vlna a laska
  * @since 1.0.4
+ * @changed 1.0.6 Moved WooCommerce block style registrations to styles/block-styles/*.json
  */
 
 declare(strict_types=1);
@@ -225,41 +226,8 @@ add_filter('woocommerce_add_to_cart_fragments', static function (array $fragment
 }, 20);
 
 /**
- * Кастомизация стилей товаров (WP 6.9+)
- *
- * @return void
- *
- * @since 1.0.4
+ * WooCommerce block customizations handled via JSON in `styles/block-styles/`.
  */
-function vlna_a_laska_customize_product_blocks(): void
-{
-    // Добавить кастомные стили для блоков товаров
-    add_action(
-        'init',
-        static function (): void {
-            // Стиль для карточки товара
-            register_block_style(
-                'woocommerce/product',
-                [
-                    'name' => 'vlna-product-card',
-                    'label' => __('Vlna Product Card', 'vlna-a-laska'),
-                ]
-            );
-
-            // Стиль для кнопки "В корзину"
-            register_block_style(
-                'woocommerce/add-to-cart',
-                [
-                    'name' => 'vlna-primary-button',
-                    'label' => __('Primary Button', 'vlna-a-laska'),
-                ]
-            );
-        }
-    );
-}
-
-add_action('after_setup_theme', 'vlna_a_laska_customize_product_blocks');
-
 // ============================================================================
 // БЛОКИ ОПТИМИЗАЦИЯ
 // ============================================================================
@@ -286,72 +254,6 @@ function vlna_a_laska_register_custom_blocks(): void
 add_action('init', 'vlna_a_laska_register_custom_blocks', 9);
 
 /**
- * Пример block.json для кастомного блока (WP 6.9+)
- *
- * {
- *   "$schema": "https://schemas.wp.org/wp/6.9/block.json",
- *   "apiVersion": 3,
- *   "name": "vlna-a-laska/custom-block",
- *   "title": "Custom Block",
- *   "icon": "star",
- *   "category": "common",
- *   "description": "A custom block for Vlna a Laska",
- *   "keywords": ["custom", "block"],
- *   "example": {
- *     "attributes": {
- *       "title": "Custom Title"
- *     }
- *   },
- *   "attributes": {
- *     "title": {
- *       "type": "string",
- *       "default": "Default Title"
- *     },
- *     "content": {
- *       "type": "string",
- *       "default": ""
- *     }
- *   },
- *   "supports": {
- *     "html": false,
- *     "spacing": {
- *       "margin": true,
- *       "padding": true
- *     },
- *     "color": {
- *       "background": true,
- *       "text": true
- *     },
- *     "typography": {
- *       "fontSize": true
- *     }
- *   },
- *   "render": "file:./render.php",
- *   "editorScript": "file:./index.js",
- *   "editorStyle": "file:./editor.css",
- *   "style": "file:./style.css"
- * }
- */
-
-/**
- * Пример render.php для кастомного блока:
- *
- * <?php
- *
- * declare(strict_types=1);
- *
- * $title = $attributes['title'] ?? 'Default Title';
- * $content = $attributes['content'] ?? '';
- * $classes = isset($attributes['className']) ? esc_attr($attributes['className']) : '';
- *
- * ?>
- * <div class="wp-block-vlna-a-laska-custom-block <?php echo esc_attr($classes); ?>">
- *     <h2><?php echo esc_html($title); ?></h2>
- *     <p><?php echo wp_kses_post($content); ?></p>
- * </div>
- */
-
-/**
  * Динамичный блок пример
  *
  * Для динамичных блоков используйте render_callback вместо render файла
@@ -363,7 +265,6 @@ add_action('init', 'vlna_a_laska_register_custom_blocks', 9);
  */
 function vlna_a_laska_render_dynamic_block(array $attributes, string $content): string
 {
-    // Пример: вывести последние товары
     $posts = new WP_Query([
         'post_type' => 'product',
         'posts_per_page' => $attributes['postsPerPage'] ?? 4,
@@ -445,90 +346,9 @@ function vlna_a_laska_register_block_variations(): void
 add_action('after_setup_theme', 'vlna_a_laska_register_block_variations');
 
 /**
- * Пример block-variations.js:
- *
- * wp.blocks.registerBlockVariation( 'core/button', {
- *     name: 'vlna-primary-button',
- *     title: 'Primary Button',
- *     attributes: {
- *         className: 'is-style-primary',
- *         backgroundColor: 'primary',
- *         textColor: 'accent-text',
- *     },
- *     isActive: ( blockAttributes ) => blockAttributes.className?.includes('is-style-primary'),
- * } );
- */
+/* block variations examples removed (moved to styles/block-styles/ or docs) */
 
-// ============================================================================
-// ГЛОБАЛЬНЫЕ СТИЛИ И CSS ПЕРЕМЕННЫЕ
-// ============================================================================
-
-/**
- * Выгенерировать CSS переменные из theme.json (WP 6.9+)
- *
- * @return void
- *
- * @since 1.0.4
- */
-// function vlna_a_laska_generate_css_variables(): void
-// {
-//     add_action(
-//         'wp_head',
-//         static function (): void {
-//             // WP 6.9 автоматически генерирует CSS переменные из theme.json
-//             // Но можно добавить дополнительные:
-
-//             $colors = vlna_a_laska_get_color_palette();
-
-//             $css = ':root {' . "\n";
-//             foreach ($colors as $color) {
-//                 $slug = $color['slug'] ?? '';
-//                 $value = $color['color'] ?? '';
-//                 if ($slug && $value) {
-//                     $css .= '--wp--preset--color--' . esc_attr($slug) . ': ' . esc_attr($value) . ";\n";
-//                 }
-//             }
-//             $css .= '}' . "\n";
-
-//             echo '<style>' . wp_kses_post($css) . '</style>';
-//         },
-//         1
-//     );
-// }
-
-// ============================================================================
-// ПРИМЕРЫ БЛОКИ.JSON ДЛЯ WP 6.9
-// ============================================================================
-
-/*
-
-Минимальный block.json для WP 6.9:
-
-{
-  "$schema": "https://schemas.wp.org/wp/6.9/block.json",
-  "apiVersion": 3,
-  "name": "vlna-a-laska/my-block",
-  "title": "My Block",
-  "category": "common"
-}
-
-С поддержкой интерактивности:
-
-{
-  "$schema": "https://schemas.wp.org/wp/6.9/block.json",
-  "apiVersion": 3,
-  "name": "vlna-a-laska/interactive-block",
-  "title": "Interactive Block",
-  "category": "common",
-  "interactivity": {
-    "namespace": "vlna-a-laska/interactive-block",
-    "interactive": true
-  },
-  "render": "file:./render.php",
-  "script": "file:./view.js"
-}
-
-*/
+// (Example snippets and commented-out helper code removed to reduce unused/commented code)
 
 // ============================================================================
 // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ

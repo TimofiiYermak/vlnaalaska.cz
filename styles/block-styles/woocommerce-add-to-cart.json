@@ -1,0 +1,6 @@
+{
+  "block": "woocommerce/add-to-cart",
+  "styles": [
+    { "name": "vlna-primary-button", "label": "Primary Button" }
+  ]
+}
