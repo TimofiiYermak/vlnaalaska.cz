@@ -488,52 +488,11 @@ add_action('wp_footer', static function (): void {
 	if (is_admin()) {
 		return;
 	}
+	$js = <<<'JS'
+<script id="vlna-delay-loader">(function(){var scripts=Array.prototype.slice.call(document.querySelectorAll('script[type="text/plain"][data-delay-load]'));if(!scripts.length)return;function loadEl(el){try{var s=document.createElement('script');for(var i=0;i<el.attributes.length;i++){var a=el.attributes[i];if(a.name==='data-delay-load'||a.name==='type')continue;s.setAttribute(a.name,a.value);}if(el.src)s.src=el.src;document.head.appendChild(s);el.parentNode&&el.parentNode.removeChild(el);}catch(e){}}function loadAll(){scripts.forEach(loadEl);}if('requestIdleCallback' in window){requestIdleCallback(loadAll,{timeout:2000});}else{window.addEventListener('load',loadAll);document.addEventListener('DOMContentLoaded',loadAll);document.addEventListener('scroll',loadAll,{once:true});document.addEventListener('mousemove',loadAll,{once:true});document.addEventListener('touchstart',loadAll,{once:true});}})();</script>
+JS;
 
-	echo "\n";
-?>
-	<script id="vlna-delay-loader">
-		(function() {
-			var scripts = Array.prototype.slice.call(document.querySelectorAll('script[type="text/plain"][data-delay-load]'));
-			if (!scripts.length) return;
-
-			function loadEl(el) {
-				try {
-					var s = document.createElement('script');
-					// copy attributes except data-delay-load and type
-					for (var i = 0; i < el.attributes.length; i++) {
-						var a = el.attributes[i];
-						if (a.name === 'data-delay-load' || a.name === 'type') continue;
-						s.setAttribute(a.name, a.value);
-					}
-					if (el.src) s.src = el.src;
-					document.head.appendChild(s);
-					el.parentNode && el.parentNode.removeChild(el);
-				} catch (e) {}
-			}
-
-			function loadAll() {
-				scripts.forEach(loadEl);
-			}
-			if ('requestIdleCallback' in window) {
-				requestIdleCallback(loadAll, {
-					timeout: 2000
-				});
-			} else {
-				window.addEventListener('load', loadAll);
-				document.addEventListener('DOMContentLoaded', loadAll);
-				document.addEventListener('scroll', loadAll, {
-					once: true
-				});
-				document.addEventListener('mousemove', loadAll, {
-					once: true
-				});
-				document.addEventListener('touchstart', loadAll, {
-					once: true
-				});
-			}
-		})();
-	</script>
-<?php
+	echo $js;
 }, 999);
 
 /**
