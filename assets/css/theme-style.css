@@ -1,0 +1,68 @@
+/* Alignfull Compatibility */
+body {
+  overflow-x: hidden;
+}
+.entry-content .alignfull {
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  max-width: 100vw;
+  width: 100vw;
+}
+
+/*Reset Default Blocks Gap*/
+.wp-site-blocks > * {
+  margin-block-start: 0;
+}
+/* Poppins @font-face (prefer WOFF2, fallback to TTF) */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("../fonts/poppins/poppins-thin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/poppins/poppins-light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins/poppins-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins/poppins-medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins/poppins-semibold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins/poppins-bold.woff2") format("woff2");
+}
+
+/* Navigation */
+@media screen and (min-width: 600px) {
+  .wp-block-navigation ul.wp-block-navigation-submenu li {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  }
+  .wp-block-navigation ul.wp-block-navigation-submenu li:last-child {
+    border: none;
+  }
+}

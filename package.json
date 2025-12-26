@@ -1,0 +1,98 @@
+{
+  "name": "vlna-a-laska",
+  "version": "1.0.1",
+  "description": "",
+  "author": "Tymofii Yermak",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "WordPress",
+    "Theme"
+  ],
+  "homepage": "",
+  "engines": {
+    "node": ">=22.14.0",
+    "npm": ">=10.2.5"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.26.4",
+    "@babel/core": "^7.26.9",
+    "@babel/preset-env": "^7.26.9",
+    "@wordpress/browserslist-config": "^6.18.0",
+    "@wordpress/eslint-plugin": "^22.4.0",
+    "@wordpress/stylelint-config": "^23.10.0",
+    "autoprefixer": "^10.4.20",
+    "chokidar-cli": "^3.0.0",
+    "core-js": "^3.23.3",
+    "eslint": "^9.21.0",
+    "minimist": "^1.2.8",
+    "npm-run-all": "^4.1.5",
+    "postcss": "^8.5.3",
+    "postcss-cli": "^11.0.0",
+    "postcss-css-variables": "^0.19.0",
+    "postcss-custom-media": "^10.0.6",
+    "postcss-discard-duplicates": "^7.0.0",
+    "postcss-discard-empty": "^7.0.0",
+    "postcss-focus-within": "^8.0.1",
+    "postcss-merge-rules": "^7.0.2",
+    "postcss-nested": "^7.0.2",
+    "sass": "^1.85.1",
+    "stylelint": "^16.14.1",
+    "stylelint-config-recommended-scss": "^14.0.0",
+    "stylelint-scss": "^6.11.1"
+  },
+  "browserslist": [
+    "extends @wordpress/browserslist-config"
+  ],
+  "eslintConfig": {
+    "extends": "@wordpress/eslint-plugin/recommended"
+  },
+  "postcss": {
+    "plugins": {
+      "autoprefixer": {},
+      "postcss-discard-duplicates": {},
+      "postcss-merge-rules": {},
+      "postcss-discard-empty": {}
+    }
+  },
+  "stylelint": {
+    "extends": [
+      "@wordpress/stylelint-config",
+      "stylelint-config-recommended-scss"
+    ],
+    "rules": {
+      "at-rule-no-unknown": [
+        true,
+        {
+          "ignoreAtRules": [
+            "use",
+            "forward",
+            "mixin",
+            "include",
+            "function",
+            "if",
+            "else",
+            "each",
+            "extend"
+          ]
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "start": "run-p watch:*",
+    "watch:style": "chokidar \"assets/scss/**/*.scss\" -c \"npm run build:style\" --initial",
+    "watch:editor-style": "chokidar \"assets/scss/editor-styles.scss\" -c \"npm run build:editor-style\" --initial",
+    "watch:blocks": "chokidar \"assets/scss/blocks/**/*.scss\" -c \"npm run build:blocks\" --initial",
+    "watch:js": "chokidar \"assets/js/src/**/*.js\" -c \"npm run build:js\" --initial",
+    "build:style": "sass assets/scss/style.scss:style.css --style=expanded --source-map && postcss style.css -o style.css",
+    "build:editor-style": "sass assets/scss/editor-styles.scss:assets/css/editor-styles.css --style=expanded --source-map && postcss assets/css/editor-styles.css -o assets/css/editor-styles.css",
+    "build:blocks": "sass assets/scss/blocks:assets/css/blocks --style=expanded --source-map && postcss assets/css/blocks/*.css -d assets/css/blocks",
+    "build:js": "babel assets/js/src --out-dir assets/js/dist --presets env",
+    "build:stylelint": "stylelint \"**/*.css\" --fix",
+    "buildall": "run-s \"build:*\"",
+    "lint:scss": "stylelint **/*.scss",
+    "lint-fix:scss": "stylelint **/*.scss --fix",
+    "lint:css": "stylelint \"**/*.css\"",
+    "lint-fix:css": "stylelint \"**/*.css\" --fix"
+  }
+}

@@ -1,0 +1,62 @@
+/* Header block styles (only loaded as block asset) */
+
+.vlna-compact-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  transform: translateY(-120%);
+  transition:
+    transform 0.28s ease,
+    opacity 0.28s ease;
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--wp--preset--color--primary);
+  box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+}
+
+/* visible state controlled by JS */
+.vlna-compact-header.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* small logo inside compact header */
+.vlna-compact-header .wp-block-site-logo img,
+.vlna-compact-header .wp-block-site-logo svg {
+  height: 28px;
+  width: auto;
+  max-height: 28px;
+}
+
+/* main header base */
+.vlna-main-header {
+  position: relative;
+  z-index: 1000;
+  background: var(--wp--preset--color--surface);
+}
+
+/* accessibility / editor: hide compact header inside editor */
+.editor-styles-wrapper .vlna-compact-header,
+.wp-admin .vlna-compact-header {
+  display: none !important;
+}
+
+/* utility: ensure .is-visible has priority */
+.vlna-compact-header.is-visible {
+  will-change: transform, opacity;
+}
+
+/* responsive helpers (optional, keep UAG classes compatibility) */
+.uag-hide-desktop {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .uag-hide-mob {
+    display: none;
+  }
+  .uag-hide-desktop {
+    display: block;
+  }
+}
