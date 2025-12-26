@@ -488,9 +488,10 @@ add_action('wp_footer', static function (): void {
 	if (is_admin()) {
 		return;
 	}
+	// compact loader script (no trailing newline)
 	$js = <<<'JS'
-<script id="vlna-delay-loader">(function(){var scripts=Array.prototype.slice.call(document.querySelectorAll('script[type="text/plain"][data-delay-load]'));if(!scripts.length)return;function loadEl(el){try{var s=document.createElement('script');for(var i=0;i<el.attributes.length;i++){var a=el.attributes[i];if(a.name==='data-delay-load'||a.name==='type')continue;s.setAttribute(a.name,a.value);}if(el.src)s.src=el.src;document.head.appendChild(s);el.parentNode&&el.parentNode.removeChild(el);}catch(e){}}function loadAll(){scripts.forEach(loadEl);}if('requestIdleCallback' in window){requestIdleCallback(loadAll,{timeout:2000});}else{window.addEventListener('load',loadAll);document.addEventListener('DOMContentLoaded',loadAll);document.addEventListener('scroll',loadAll,{once:true});document.addEventListener('mousemove',loadAll,{once:true});document.addEventListener('touchstart',loadAll,{once:true});}})();</script>
-JS;
+	<script id="vlna-delay-loader">(function(){var scripts=Array.prototype.slice.call(document.querySelectorAll('script[type="text/plain"][data-delay-load]'));if(!scripts.length)return;function loadEl(el){try{var s=document.createElement('script');for(var i=0;i<el.attributes.length;i++){var a=el.attributes[i];if(a.name==='data-delay-load'||a.name==='type')continue;s.setAttribute(a.name,a.value);}if(el.src)s.src=el.src;document.head.appendChild(s);el.parentNode&&el.parentNode.removeChild(el);}catch(e){}}function loadAll(){scripts.forEach(loadEl);}if('requestIdleCallback' in window){requestIdleCallback(loadAll,{timeout:2000});}else{window.addEventListener('load',loadAll);document.addEventListener('DOMContentLoaded',loadAll);document.addEventListener('scroll',loadAll,{once:true});document.addEventListener('mousemove',loadAll,{once:true});document.addEventListener('touchstart',loadAll,{once:true});}})();</script>
+	JS;
 
 	echo $js;
 }, 999);
@@ -519,7 +520,7 @@ add_action('wp_head', static function (): void {
 		$path = vlna_theme_path($f);
 		if (is_readable($path)) {
 			$url = vlna_theme_uri($f);
-			printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>\n', esc_url($url));
+			printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url($url));
 		}
 	}
 
@@ -528,14 +529,14 @@ add_action('wp_head', static function (): void {
 	if ($logo_id) {
 		$src = wp_get_attachment_image_src($logo_id, 'full');
 		if (! empty($src[0])) {
-			printf('<link rel="preload" as="image" href="%s">\n', esc_url($src[0]));
+			printf('<link rel="preload" as="image" href="%s">', esc_url($src[0]));
 		}
 	}
 
 	// Optional: preload a theme_mod 'lcp_image' if theme sets it (full URL expected)
 	$lcp = trim((string) get_theme_mod('lcp_image', ''));
 	if ($lcp !== '') {
-		printf('<link rel="preload" as="image" href="%s">\n', esc_url($lcp));
+		printf('<link rel="preload" as="image" href="%s">', esc_url($lcp));
 	}
 }, 1);
 
