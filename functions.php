@@ -192,23 +192,15 @@ function vlna_a_laska_enqueue_cdn_styles(): void
 		return;
 	}
 
-	// Prefer local copy when available (added in 1.0.5). Fallback to CDN if missing.
+	// Подключаем строго локальную копию modern-normalize (убран CDN‑фоллбек).
 	$local = vlna_theme_path('assets/css/modern-normalize.min.css');
-	if (is_readable($local)) {
-		$ver = filemtime($local) ?: '3.0.1';
-		wp_enqueue_style('modern-normalize', vlna_theme_uri('assets/css/modern-normalize.min.css'), [], $ver);
-	} else {
-		wp_enqueue_style(
-			'modern-normalize',
-			'https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css',
-			[],
-			'3.0.1'
-		);
-
-		// WP 6.9+: добавляем атрибуты для оптимизации
-		wp_style_add_data('modern-normalize', 'crossorigin', 'anonymous');
-		wp_style_add_data('modern-normalize', 'integrity', 'sha512-...');
+	if (! is_readable($local)) {
+		// Локальный файл отсутствует — ничего не подключаем.
+		return;
 	}
+
+	$ver = filemtime($local) ?: '3.0.1';
+	wp_enqueue_style('modern-normalize', vlna_theme_uri('assets/css/modern-normalize.min.css'), [], $ver);
 }
 
 add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_cdn_styles', 5);
