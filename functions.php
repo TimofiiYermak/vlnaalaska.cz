@@ -584,3 +584,29 @@ add_filter('wp_get_attachment_image_attributes', static function (array $attr, $
 
 	return $attr;
 }, 11, 3);
+
+/**
+ * Protective output cleaner: remove literal "\\n" sequences and trim whitespace-only text nodes
+ * between tags in the final HTML output. This is a defensive fix for unexpected text nodes
+ * appearing in the head/body (visible as newline markers).
+ *
+ * @since 1.0.6
+ */
+function vlna_a_laska_clean_output(string $buffer): string
+{
+	// Remove literal backslash-n sequences that may come from single-quoted strings
+	$buffer = str_replace('\\n', '', $buffer);
+
+	// Remove whitespace (including newlines) between tags, e.g. ">\n<" -> "><"
+	$buffer = preg_replace('/>\s+(?=</)', '>', $buffer);
+
+	return $buffer;
+}
+
+add_action('template_redirect', static function (): void {
+	if (is_admin()) {
+		return;
+	}
+
+	ob_start('vlna_a_laska_clean_output');
+}, 0);
