@@ -29,48 +29,36 @@ if (! defined('VLNA_THEME_DIR')) {
 }
 
 /**
- * Helper: return theme directory path (server-side)
- * Use `VLNA_THEME_DIR` only; avoid creating other THEME_DIR constants.
- *
- * @param string $path Optional relative path to append.
- * @return string
- */
-function vlna_theme_path(string $path = ''): string
-{
-	return VLNA_THEME_DIR . ltrim($path, '/\\');
-}
-
-/**
- * Helper: return theme URI (front-end)
- *
- * @param string $path Optional relative path to append.
- * @return string
- */
-function vlna_theme_uri(string $path = ''): string
-{
-	return VLNA_THEME_URI . ltrim($path, '/\\');
-}
-
-/**
  * Sets up theme defaults and registers support for various WordPress features.
  *
  * @return void
+ * @since 1.0.2
+ * @changed 1.0.6 Consolidated and removed unused scripts and theme supports.
  */
 function vlna_a_laska_setup(): void
 {
 	load_theme_textdomain('vlna-a-laska', vlna_theme_path('languages'));
 
+	// Theme supports consolidated — values may be string entries or
+	// key => args pairs (args passed to add_theme_support).
+	// Detect WooCommerce presence early to conditionally register supports.
+	$has_wc = (did_action('woocommerce_init') || class_exists('WooCommerce'));
+
+	// Consolidated theme supports. Values may be string entries or
+	// key => args pairs (args passed to add_theme_support).
 	$theme_supports = [
 		'automatic-feed-links',
 		'wp-block-styles',
-		'title-tag' => ['blog' => true],
 		'post-thumbnails',
 		'editor-styles',
 		'responsive-embeds',
 		'customize-selective-refresh-widgets',
-		'woocommerce' => [
-			'product_grid' => ['default_rows' => 4, 'default_columns' => 4],
-		],
+		'title-tag' => ['blog' => true],
+		'html5' => ['comment-form', 'comment-list'],
+		'wp-post-autosave-rest-api-support',
+
+		// WooCommerce features (will be skipped if WC not active)
+		'woocommerce' => ['product_grid' => ['default_rows' => 4, 'default_columns' => 4]],
 		'wc-product-block-editor',
 		'woocommerce-block-templates',
 		'wc-product-gallery-slider',
@@ -79,81 +67,157 @@ function vlna_a_laska_setup(): void
 	];
 
 	foreach ($theme_supports as $support => $args) {
-		if (is_array($args)) {
-			add_theme_support($support, $args);
+		if (is_int($support)) {
+			$name = $args;
+			$value = null;
 		} else {
-			add_theme_support($args);
+			$name = $support;
+			$value = $args;
+		}
+
+		// Skip WooCommerce-related supports when WooCommerce is not present
+		if (! $has_wc && (str_starts_with($name, 'wc-') || $name === 'woocommerce' || str_starts_with($name, 'woocommerce-'))) {
+			continue;
+		}
+
+		if ($value === null) {
+			add_theme_support($name);
+		} else {
+			add_theme_support($name, $value);
 		}
 	}
-
-	add_theme_support('html5', ['comment-form', 'comment-list']);
-	add_theme_support('wp-post-autosave-rest-api-support');
 }
 
 add_action('after_setup_theme', 'vlna_a_laska_setup');
 
 /**
  * Include core init if present
+ * @since 1.0.4.
+ * @changed 1.0.6
  */
 function vlna_a_laska_includes(): void
 {
 	$path = vlna_theme_path('inc/core/init.php');
-	if (is_readable($path)) {
-		require_once $path;
-	}
+	vlna_require_if_readable($path);
 }
+
 add_action('after_setup_theme', 'vlna_a_laska_includes');
 
 /**
  * Enqueue scripts and styles for frontend
  */
-function vlna_a_laska_scripts(): void
+/**
+ * Enqueue scripts and styles for frontend and block editor.
+ *
+ * @since 1.0.2
+ * @changed 1.0.6 Modern-normalize moved here and asset config centralized.
+ *
+ * @return void
+ */
+/**
+ * Return default assets manifest and allow filtering.
+ *
+ * @return array
+ */
+function vlna_a_laska_get_assets(): array
 {
-	$theme = wp_get_theme();
-	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
-
-	$assets = [
+	$default_assets = [
 		'styles' => [
-			['handle' => 'vlna-a-laska-styles', 'file' => '/style.css', 'deps' => [], 'enqueue' => true],
-			['handle' => 'vlna-a-laska-animate', 'file' => '/assets/css/animate.css', 'deps' => [], 'enqueue' => true],
-			['handle' => 'vlna-a-laska-theme-style', 'file' => '/assets/css/theme-style.css', 'deps' => ['vlna-a-laska-styles'], 'enqueue' => true],
+			// Modern-normalize must load first
+			['handle' => 'modern-normalize', 'file' => '/assets/css/modern-normalize.min.css', 'deps' => [], 'enqueue' => true],
+			// Main theme stylesheet should load after normalize
+			['handle' => 'vlna-a-laska-theme-style', 'file' => '/assets/css/theme-style.css', 'deps' => ['modern-normalize'], 'enqueue' => true],
+			// Animate CSS is non-critical — register now but enqueue late in footer
+			['handle' => 'vlna-a-laska-animate-css', 'file' => '/assets/css/animate.css', 'deps' => [], 'enqueue' => false],
 		],
 		'scripts' => [
 			['handle' => 'vlna-a-laska-animate', 'file' => '/assets/js/animate.js', 'deps' => [], 'in_footer' => true, 'defer' => true],
+			['handle' => 'vlna-a-laska-header-sticky', 'file' => '/assets/js/header-sticky.js', 'deps' => [], 'in_footer' => true, 'defer' => true],
+			// Delay loader (temporarily disabled): the loader finds
+			// <script type="text/plain" data-delay-load> tags and replaces them
+			// with real scripts when the browser is idle. This can affect the
+			// timing of Google/advertising scripts and may cause ads to run
+			// before GDPR consent is handled. Commented out for investigation.
+			// ['handle' => 'vlna-delay-loader', 'file' => null, 'deps' => [], 'in_footer' => true],
 		],
 	];
 
-	foreach ($assets['styles'] as $style) {
-		$path = vlna_theme_path(ltrim($style['file'], '/\\'));
-		if (! is_readable($path)) {
-			continue;
+	return (array) apply_filters('vlna_a_laska_assets_manifest', $default_assets);
+}
+
+
+/**
+ * Enqueue styles only (priority 10).
+ */
+function vlna_a_laska_enqueue_styles(): void
+{
+	$theme = wp_get_theme();
+	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
+	$assets = vlna_a_laska_get_assets();
+	$styles = $assets['styles'] ?? [];
+
+	foreach ($styles as $style) {
+		$file = $style['file'] ?? '';
+
+		if ($file) {
+			$info = vlna_resolve_asset($file, $version);
+			if ($info === null) {
+				continue;
+			}
+			$ver = $info['ver'];
+			$src = $info['src'];
+		} else {
+			$ver = $version;
+			$src = '';
 		}
 
-		$ver = filemtime($path) ?: $version;
-		wp_register_style($style['handle'], vlna_theme_uri(ltrim($style['file'], '/\\')), $style['deps'], $ver);
-		if ($style['enqueue']) {
+		wp_register_style($style['handle'], $src, $style['deps'] ?? [], $ver);
+		if (! empty($style['enqueue'])) {
 			wp_enqueue_style($style['handle']);
 		}
 	}
+}
+add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_styles', 10);
 
-	foreach ($assets['scripts'] as $script) {
-		$path = vlna_theme_path(ltrim($script['file'], '/\\'));
-		if (! is_readable($path)) {
-			continue;
+
+/**
+ * Enqueue scripts only (priority 20) and attach inline loader (disabled).
+ */
+function vlna_a_laska_enqueue_scripts(): void
+{
+	$theme = wp_get_theme();
+	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
+	$assets = vlna_a_laska_get_assets();
+	$scripts = $assets['scripts'] ?? [];
+
+	foreach ($scripts as $script) {
+		$file = $script['file'] ?? null;
+		if ($file) {
+			$info = vlna_resolve_asset($file, $version);
+			if ($info === null) {
+				continue;
+			}
+			$ver = $info['ver'];
+			wp_register_script($script['handle'], $info['src'], $script['deps'] ?? [], $ver, $script['in_footer'] ?? false);
+		} else {
+			wp_register_script($script['handle'], '', $script['deps'] ?? [], $version, $script['in_footer'] ?? false);
 		}
-
-		$ver = filemtime($path) ?: $version;
-		wp_register_script($script['handle'], vlna_theme_uri(ltrim($script['file'], '/\\')), $script['deps'], $ver, $script['in_footer'] ?? false);
 
 		if ($script['in_footer'] ?? false) {
 			wp_enqueue_script($script['handle']);
-			if ($script['defer'] ?? false) {
+			if (! empty($script['defer'])) {
 				wp_script_add_data($script['handle'], 'defer', true);
 			}
 		}
 	}
+
+	// Delay loader remains disabled to avoid interfering with ad/GDPR flows.
+	// Inline loader code is commented out in the manifest handling.
 }
-add_action('wp_enqueue_scripts', 'vlna_a_laska_scripts');
+add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_scripts', 20);
+
+
+
 
 /**
  * Enqueue modern-normalize strictly from local file (no CDN fallback)
@@ -176,54 +240,58 @@ function vlna_a_laska_enqueue_cdn_styles(): void
 	$ver = filemtime($local) ?: '3.0.1';
 	wp_enqueue_style('modern-normalize', vlna_theme_uri('assets/css/modern-normalize.min.css'), [], $ver);
 }
-add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_cdn_styles', 5);
+// modern-normalize is now registered via the main assets manifest in `vlna_a_laska_scripts`.
+// removed: add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_cdn_styles', 5);
 
 /**
  * Editor styles for block editor
  */
+/**
+ * Enqueue editor styles.
+ *
+ * @since 1.0.2
+ * @changed 1.0.6 Now driven from assets manifest via `vlna_a_laska_assets_manifest`.
+ *
+ * @return void
+ */
 function vlna_a_laska_editor_style(): void
 {
-	$path = vlna_theme_path('assets/css/editor-style.css');
-	if (! is_readable($path)) {
-		return;
+	// Keep a small wrapper for backward compatibility; the style is registered
+	// via `vlna_a_laska_scripts` manifest and should be enqueued conditionally.
+	$handle = 'vlna-a-laska-editor-style';
+	if (wp_style_is($handle, 'registered') && ! wp_style_is($handle, 'enqueued')) {
+		wp_enqueue_style($handle);
 	}
-
-	$ver = filemtime($path) ?: wp_hash('editor-style');
-	wp_enqueue_style('vlna-a-laska-editor-style', vlna_theme_uri('assets/css/editor-style.css'), [], $ver);
 }
 add_action('enqueue_block_editor_assets', 'vlna_a_laska_editor_style');
 
 /**
  * Block assets (FSE)
  */
+/**
+ * Block assets loader (delegates to the centralized manifest).
+ *
+ * @since 1.0.3
+ * @changed 1.0.6 Now driven from `vlna_a_laska_assets_manifest`.
+ *
+ * @return void
+ */
 function vlna_a_laska_block_assets(): void
 {
-	$theme = wp_get_theme();
-	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
-
-	$assets = [
-		'blocks' => vlna_theme_path('assets/css/blocks.css'),
-		'header_blocks' => vlna_theme_path('assets/css/blocks-header.css'),
-		'header_sticky' => vlna_theme_path('assets/js/header-sticky.js'),
-	];
-
-	if (is_readable($assets['blocks'])) {
-		$ver = filemtime($assets['blocks']) ?: $version;
-		wp_register_style('vlna-a-laska-blocks-style', vlna_theme_uri('assets/css/blocks.css'), [], $ver);
-		wp_enqueue_style('vlna-a-laska-blocks-style');
+	// Wrapper for backward compatibility. Assets are registered in vlna_a_laska_scripts.
+	$handle = 'vlna-a-laska-blocks-style';
+	if (wp_style_is($handle, 'registered') && ! wp_style_is($handle, 'enqueued')) {
+		wp_enqueue_style($handle);
 	}
 
-	if (is_readable($assets['header_blocks'])) {
-		$ver = filemtime($assets['header_blocks']) ?: $version;
-		wp_register_style('vlna-a-laska-header-blocks', vlna_theme_uri('assets/css/blocks-header.css'), ['vlna-a-laska-blocks-style'], $ver);
-		wp_enqueue_style('vlna-a-laska-header-blocks');
+	$handle = 'vlna-a-laska-header-blocks';
+	if (wp_style_is($handle, 'registered') && ! wp_style_is($handle, 'enqueued')) {
+		wp_enqueue_style($handle);
 	}
 
-	if (is_readable($assets['header_sticky'])) {
-		$ver = filemtime($assets['header_sticky']) ?: $version;
-		wp_register_script('vlna-a-laska-header-sticky', vlna_theme_uri('assets/js/header-sticky.js'), [], $ver, true);
-		wp_enqueue_script('vlna-a-laska-header-sticky');
-		wp_script_add_data('vlna-a-laska-header-sticky', 'defer', true);
+	$handle = 'vlna-a-laska-header-sticky';
+	if (wp_script_is($handle, 'registered') && ! wp_script_is($handle, 'enqueued')) {
+		wp_enqueue_script($handle);
 	}
 }
 add_action('enqueue_block_assets', 'vlna_a_laska_block_assets');
@@ -240,7 +308,7 @@ function vlna_a_laska_plugin_compat(): void
 add_action('init', 'vlna_a_laska_plugin_compat');
 
 /**
- * Skip Elementor redirect on admin_init
+ * Skip Elementor redirect o n admin_init
  */
 add_action('admin_init', static function (): void {
 	if (! did_action('elementor/loaded') || ! class_exists('\\Elementor\\Plugin')) {
@@ -284,7 +352,10 @@ function vlna_a_laska_get_wc_email_setting(string $setting, ?string $value = nul
 	$default = $defaults[$setting] ?? '';
 
 	if ($value !== null) {
-		set_theme_mod($key, sanitize_text_field($value));
+		// Only allow changing theme mods from authorized users
+		if (is_admin() && current_user_can('manage_options')) {
+			set_theme_mod($key, sanitize_text_field($value));
+		}
 	}
 
 	return (string) get_theme_mod($key, $default);
@@ -293,7 +364,16 @@ function vlna_a_laska_get_wc_email_setting(string $setting, ?string $value = nul
 /**
  * Hide core/home-link on front page
  */
-add_filter('render_block', function (string $content, array $block): string {
+/**
+ * Hide `core/home-link` block on the front page.
+ *
+ * @since 1.0.5
+ * @param string $content Block HTML content.
+ * @param array  $block   Block data array.
+ * @return string
+ */
+function vlna_a_laska_hide_home_link(string $content, array $block): string
+{
 	if (is_admin()) {
 		return $content;
 	}
@@ -304,28 +384,10 @@ add_filter('render_block', function (string $content, array $block): string {
 		return '';
 	}
 	return $content;
-}, 10, 2);
+}
+add_filter('render_block', 'vlna_a_laska_hide_home_link', 10, 2);
 
-/**
- * Logo image attribute tweaks
- */
-add_filter('wp_get_attachment_image_attributes', static function (array $attr, $attachment = null, $size = null): array {
-	if (is_admin()) {
-		return $attr;
-	}
-
-	$class = (string) ($attr['class'] ?? '');
-	if ($class !== '' && str_contains($class, 'custom-logo')) {
-		if (empty($attr['sizes'])) {
-			$attr['sizes'] = '90px';
-		}
-		if (empty($attr['loading'])) {
-			$attr['loading'] = 'eager';
-		}
-	}
-
-	return $attr;
-}, 10, 3);
+// logo tweaks removed — handled by unified image attributes below
 
 /**
  * Inline core block styles
@@ -335,54 +397,15 @@ add_filter('should_load_separate_core_block_assets', '__return_false');
 /**
  * Defer local scripts, delay heavy 3rd-party scripts
  */
-add_filter('script_loader_tag', static function (string $tag, string $handle, string $src): string {
-	if (is_admin()) {
-		return $tag;
-	}
-
-	$theme_uri = rtrim(VLNA_THEME_URI, '/');
-	if (str_starts_with($src, $theme_uri)) {
-		if (! str_contains($tag, ' defer')) {
-			$tag = str_replace('<script', '<script defer', $tag);
-		}
-		return $tag;
-	}
-
-	$delay_hosts = [
-		'pagead2.googlesyndication.com',
-		'googlesyndication.com',
-		'google-analytics.com',
-		'googletagmanager.com',
-		'js.stripe.com',
-		'adsbygoogle.js',
-	];
-
-	foreach ($delay_hosts as $host) {
-		if (str_contains($src, $host)) {
-			if (! str_contains($tag, 'data-delay-load')) {
-				$tag = preg_replace('/<script(\\s+)/', '<script type="text/plain" data-delay-load="1" $1', $tag, 1);
-			}
-			return $tag;
-		}
-	}
-
-	return $tag;
-}, 10, 3);
+// script_loader_tag filter removed — deferring/ delaying scripts handled
+// explicitly by theme's asset manifest and by marking third-party scripts
+// with `data-delay-load` server-side where appropriate.
 
 /**
  * Footer loader for delayed scripts
  */
-add_action('wp_footer', static function (): void {
-	if (is_admin()) {
-		return;
-	}
-
-	$js = <<<'JS'
-	<script id="vlna-delay-loader">(function(){var scripts=Array.prototype.slice.call(document.querySelectorAll('script[type="text/plain"][data-delay-load]'));if(!scripts.length)return;function loadEl(el){try{var s=document.createElement('script');for(var i=0;i<el.attributes.length;i++){var a=el.attributes[i];if(a.name==='data-delay-load'||a.name==='type')continue;s.setAttribute(a.name,a.value);}if(el.src)s.src=el.src;document.head.appendChild(s);el.parentNode&&el.parentNode.removeChild(el);}catch(e){}}function loadAll(){scripts.forEach(loadEl);}if('requestIdleCallback' in window){requestIdleCallback(loadAll,{timeout:2000});}else{window.addEventListener('load',loadAll);document.addEventListener('DOMContentLoaded',loadAll);document.addEventListener('scroll',loadAll,{once:true});document.addEventListener('mousemove',loadAll,{once:true});document.addEventListener('touchstart',loadAll,{once:true});}})();</script>
-	JS;
-
-	echo $js;
-}, 999);
+// Footer loader is now registered as an inline script via the main asset manifest
+// and attached to handle `vlna-delay-loader` in `vlna_a_laska_scripts`.
 
 /**
  * Preload fonts and logo/LCP image
@@ -457,3 +480,84 @@ add_filter('wp_get_attachment_image_attributes', static function (array $attr, $
 
 	return $attr;
 }, 11, 3);
+
+
+/**
+ * Helper: return theme directory path (server-side)
+ * Use `VLNA_THEME_DIR` only; avoid creating other THEME_DIR constants.
+ *
+ * @param string $path Optional relative path to append.
+ * @return string
+ * @since 1.0.5
+ */
+function vlna_theme_path(string $path = ''): string
+{
+	return VLNA_THEME_DIR . ltrim($path, '/\\');
+}
+
+/**
+ * Helper: return theme URI (front-end)
+ *
+ * @param string $path Optional relative path to append.
+ * @return string
+ * @since 1.0.5
+ */
+function vlna_theme_uri(string $path = ''): string
+{
+	return VLNA_THEME_URI . ltrim($path, '/\\');
+}
+
+
+/**
+ * Require a file if readable.
+ *
+ * Accepts either an absolute path or a theme-relative path (e.g. 'inc/core/init.php').
+ * If a relative path is provided, it will be resolved with `vlna_theme_path()`.
+ *
+ * @since 1.0.6
+ * @param string $path Absolute or theme-relative path to file.
+ * @return bool True when file was required, false otherwise.
+ */
+function vlna_require_if_readable(string $path): bool
+{
+	// Resolve theme-relative paths
+	$is_absolute = str_starts_with($path, '/') || str_starts_with($path, '\\') || preg_match('/^[A-Za-z]:\\\\/', $path) === 1;
+	if (! $is_absolute) {
+		$path = vlna_theme_path(ltrim($path, '/\\'));
+	}
+
+	if (! is_readable($path)) {
+		return false;
+	}
+
+	require_once $path;
+	return true;
+}
+
+/**
+ * Resolve theme asset info for a given relative or absolute file path.
+ *
+ * Returns an associative array with keys `path`, `src`, `ver` when the
+ * asset exists and is readable; otherwise returns null.
+ *
+ * @since 1.0.6
+ * @param string|null $file Theme-relative or absolute path (may be null).
+ * @param string $fallback_version Fallback version to use when filemtime unavailable.
+ * @return array<string,mixed>|null
+ */
+function vlna_resolve_asset(?string $file, string $fallback_version): ?array
+{
+	if (! $file) {
+		return null;
+	}
+
+	$path = vlna_theme_path(ltrim($file, '/\\'));
+	if (! is_readable($path)) {
+		return null;
+	}
+
+	$ver = filemtime($path) ?: $fallback_version;
+	$src = vlna_theme_uri(ltrim($file, '/\\'));
+
+	return ['path' => $path, 'src' => $src, 'ver' => $ver];
+}

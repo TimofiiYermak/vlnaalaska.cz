@@ -30,6 +30,12 @@ $core_files = [
 
 foreach ($core_files as $file) {
     $path = __DIR__ . '/' . $file;
+    // Use theme helper when available; fall back to direct include.
+    if (function_exists('vlna_require_if_readable')) {
+        vlna_require_if_readable($path);
+        continue;
+    }
+
     if (is_readable($path)) {
         require_once $path;
     }
