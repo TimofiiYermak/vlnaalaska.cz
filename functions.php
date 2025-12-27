@@ -6,7 +6,7 @@
  * @link https://developer.wordpress.org/themes/basics/theme-functions/
  * @package Vlna a laska
  * @since 1.0.1
- * @version 1.0.7
+ * @version 1.0.8
  */
 
 declare(strict_types=1);
@@ -152,6 +152,135 @@ function vlna_a_laska_get_assets(): array
 
 
 /**
+ * Utilities: theme version and small helpers for registering/enqueuing assets
+ */
+function vlna_a_laska_get_theme_version(): string
+{
+	static $ver = null;
+	if ($ver !== null) {
+		return $ver;
+	}
+	$theme = wp_get_theme();
+	$ver = (string) ($theme->get('Version') ?: wp_hash(wp_json_encode(method_exists($theme, 'get_headers') ? $theme->get_headers() : $theme)));
+	return $ver;
+}
+
+function vlna_a_laska_log(string $msg): void
+{
+	if (defined('WP_DEBUG') && WP_DEBUG) {
+		error_log(sprintf('vlna_a_laska: %s', $msg));
+	}
+}
+
+function vlna_a_laska_register_style_from_manifest(array $item, string $fallback_version): void
+{
+	$handle = $item['handle'] ?? '';
+	$file = $item['file'] ?? '';
+	if (! $handle) {
+		return;
+	}
+	if (wp_style_is($handle, 'registered')) {
+		return;
+	}
+	if ($file) {
+		$info = vlna_resolve_asset($file, $fallback_version);
+		if ($info === null) {
+			vlna_a_laska_log(sprintf('style file not found for registration: %s (%s)', $handle, $file));
+			return;
+		}
+		$src = $info['src'];
+		$ver = $info['ver'];
+	} else {
+		$src = '';
+		$ver = $fallback_version;
+	}
+	wp_register_style($handle, $src, $item['deps'] ?? [], $ver);
+}
+
+function vlna_a_laska_register_script_from_manifest(array $item, string $fallback_version): void
+{
+	$handle = $item['handle'] ?? '';
+	$file = $item['file'] ?? '';
+	if (! $handle) {
+		return;
+	}
+	if (wp_script_is($handle, 'registered')) {
+		return;
+	}
+	if ($file) {
+		$info = vlna_resolve_asset($file, $fallback_version);
+		if ($info === null) {
+			vlna_a_laska_log(sprintf('script file not found for registration: %s (%s)', $handle, $file));
+			return;
+		}
+		$src = $info['src'];
+		$ver = $info['ver'];
+	} else {
+		$src = '';
+		$ver = $fallback_version;
+	}
+	$args = is_array($item['args'] ?? null) ? $item['args'] : [];
+	wp_register_script($handle, $src, $item['deps'] ?? [], $ver, $args);
+}
+
+function vlna_a_laska_can_enqueue_style(string $handle): bool
+{
+	if (! wp_style_is($handle, 'registered')) {
+		vlna_a_laska_log(sprintf('style not registered: %s', $handle));
+		return false;
+	}
+	if (wp_style_is($handle, 'enqueued')) {
+		vlna_a_laska_log(sprintf('style already enqueued: %s', $handle));
+		return false;
+	}
+	return true;
+}
+
+function vlna_a_laska_can_enqueue_script(string $handle): bool
+{
+	if (! wp_script_is($handle, 'registered')) {
+		vlna_a_laska_log(sprintf('script not registered: %s', $handle));
+		return false;
+	}
+	if (wp_script_is($handle, 'enqueued')) {
+		vlna_a_laska_log(sprintf('script already enqueued: %s', $handle));
+		return false;
+	}
+	return true;
+}
+
+function vlna_a_laska_enqueue_style_with_load(string $handle, string $load = 'normal'): void
+{
+	if (! vlna_a_laska_can_enqueue_style($handle)) {
+		return;
+	}
+	switch ($load) {
+		case 'preload':
+			wp_enqueue_style($handle);
+			wp_style_add_data($handle, 'preload', 'all');
+			break;
+		case 'onload':
+			wp_style_add_data($handle, 'media', 'print');
+			wp_style_add_data($handle, 'onload', "this.media='all'");
+			wp_enqueue_style($handle);
+			break;
+		default:
+			wp_enqueue_style($handle);
+			break;
+	}
+}
+
+function vlna_a_laska_enqueue_script_handle(string $handle): void
+{
+	if (! vlna_a_laska_can_enqueue_script($handle)) {
+		return;
+	}
+	wp_enqueue_script($handle);
+}
+
+
+
+/**
  * Register all assets centrally (styles, scripts, editor, blocks).
  * Registration is done once on init; enqueue functions only enqueue handles.
  *
@@ -160,11 +289,10 @@ function vlna_a_laska_get_assets(): array
  */
 function vlna_a_laska_register_assets(): void
 {
-	$theme = wp_get_theme();
-	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
+	$version = vlna_a_laska_get_theme_version();
 	$assets = vlna_a_laska_get_assets();
 
-	// Register styles from styles and editor sections, and only CSS entries from blocks
+	// Register styles from styles and editor sections, and CSS entries from blocks
 	$style_sections = array_merge($assets['styles'] ?? [], $assets['editor'] ?? []);
 	foreach ($assets['blocks'] ?? [] as $b) {
 		$file = $b['file'] ?? '';
@@ -172,25 +300,8 @@ function vlna_a_laska_register_assets(): void
 			$style_sections[] = $b;
 		}
 	}
-
 	foreach ($style_sections as $style) {
-		$file = $style['file'] ?? '';
-		if ($file) {
-			$info = vlna_resolve_asset($file, $version);
-			if ($info === null) {
-				continue;
-			}
-			$ver = $info['ver'];
-			$src = $info['src'];
-		} else {
-			$ver = $version;
-			$src = '';
-		}
-
-		$handle = $style['handle'] ?? '';
-		if ($handle && ! wp_style_is($handle, 'registered')) {
-			wp_register_style($handle, $src, $style['deps'] ?? [], $ver);
-		}
+		vlna_a_laska_register_style_from_manifest($style, $version);
 	}
 
 	// Register scripts from top-level scripts and JS entries inside blocks
@@ -201,30 +312,8 @@ function vlna_a_laska_register_assets(): void
 			$scripts[] = $b;
 		}
 	}
-
 	foreach ($scripts as $script) {
-		$file = $script['file'] ?? null;
-		if ($file) {
-			$info = vlna_resolve_asset($file, $version);
-			if ($info === null) {
-				continue;
-			}
-			$ver = $info['ver'];
-			$src = $info['src'];
-		} else {
-			$ver = $version;
-			$src = '';
-		}
-
-		// Use full args array when provided (WP 6.9+ supports passing args),
-		// otherwise use empty array as fallback.
-		$args = is_array($script['args'] ?? null) ? $script['args'] : [];
-
-		$handle = $script['handle'] ?? '';
-		if ($handle && ! wp_script_is($handle, 'registered')) {
-			// Register script. Pass $args as the last parameter (WP 6.9+ accepts args array).
-			wp_register_script($handle, $src, $script['deps'] ?? [], $ver, $args);
-		}
+		vlna_a_laska_register_script_from_manifest($script, $version);
 	}
 }
 add_action('init', 'vlna_a_laska_register_assets');
@@ -237,51 +326,16 @@ add_action('init', 'vlna_a_laska_register_assets');
  */
 function vlna_a_laska_enqueue_styles(): void
 {
-	$theme = wp_get_theme();
-	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
 	$assets = vlna_a_laska_get_assets();
 	$styles = $assets['styles'] ?? [];
 
 	foreach ($styles as $style) {
 		$handle = $style['handle'] ?? '';
 		$load = $style['load'] ?? 'normal';
-
 		if (! $handle) {
 			continue;
 		}
-
-		// If not registered, optionally log for debugging and skip
-		if (! wp_style_is($handle, 'registered')) {
-			if (defined('WP_DEBUG') && WP_DEBUG) {
-				error_log(sprintf('vlna_a_laska: style not registered: %s', $handle));
-			}
-			continue;
-		}
-
-		// If already enqueued, optionally log for debugging and skip
-		if (wp_style_is($handle, 'enqueued')) {
-			if (defined('WP_DEBUG') && WP_DEBUG) {
-				error_log(sprintf('vlna_a_laska: style already enqueued: %s', $handle));
-			}
-			continue;
-		}
-
-		switch ($load) {
-			case 'preload':
-				wp_enqueue_style($handle);
-				wp_style_add_data($handle, 'preload', 'all');
-				break;
-
-			case 'onload':
-				wp_style_add_data($handle, 'media', 'print');
-				wp_style_add_data($handle, 'onload', "this.media='all'");
-				wp_enqueue_style($handle);
-				break;
-
-			default:
-				wp_enqueue_style($handle);
-				break;
-		}
+		vlna_a_laska_enqueue_style_with_load($handle, $load);
 	}
 }
 add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_styles', 10);
@@ -294,8 +348,6 @@ add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_styles', 10);
  */
 function vlna_a_laska_enqueue_scripts(): void
 {
-	$theme = wp_get_theme();
-	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
 	$assets = vlna_a_laska_get_assets();
 	$scripts = $assets['scripts'] ?? [];
 
@@ -305,24 +357,7 @@ function vlna_a_laska_enqueue_scripts(): void
 		if (! $handle) {
 			continue;
 		}
-
-		// If not registered, optionally log and skip
-		if (! wp_script_is($handle, 'registered')) {
-			if (defined('WP_DEBUG') && WP_DEBUG) {
-				error_log(sprintf('vlna_a_laska: script not registered: %s', $handle));
-			}
-			continue;
-		}
-
-		// If already enqueued, optionally log and skip
-		if (wp_script_is($handle, 'enqueued')) {
-			if (defined('WP_DEBUG') && WP_DEBUG) {
-				error_log(sprintf('vlna_a_laska: script already enqueued: %s', $handle));
-			}
-			continue;
-		}
-
-		wp_enqueue_script($handle);
+		vlna_a_laska_enqueue_script_handle($handle);
 	}
 }
 add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_scripts', 20);
@@ -354,41 +389,10 @@ function vlna_a_laska_editor_style(): void
 	foreach ($editor_styles as $style) {
 		$handle = $style['handle'] ?? '';
 		$load = $style['load'] ?? 'normal';
-
 		if (! $handle) {
 			continue;
 		}
-
-		if (! wp_style_is($handle, 'registered')) {
-			if (defined('WP_DEBUG') && WP_DEBUG) {
-				error_log(sprintf('vlna_a_laska: editor style not registered: %s', $handle));
-			}
-			continue;
-		}
-
-		if (wp_style_is($handle, 'enqueued')) {
-			if (defined('WP_DEBUG') && WP_DEBUG) {
-				error_log(sprintf('vlna_a_laska: editor style already enqueued: %s', $handle));
-			}
-			continue;
-		}
-
-		switch ($load) {
-			case 'preload':
-				wp_enqueue_style($handle);
-				wp_style_add_data($handle, 'preload', 'all');
-				break;
-
-			case 'onload':
-				wp_style_add_data($handle, 'media', 'print');
-				wp_style_add_data($handle, 'onload', "this.media='all'");
-				wp_enqueue_style($handle);
-				break;
-
-			default:
-				wp_enqueue_style($handle);
-				break;
-		}
+		vlna_a_laska_enqueue_style_with_load($handle, $load);
 	}
 }
 add_action('enqueue_block_editor_assets', 'vlna_a_laska_editor_style');
@@ -420,62 +424,15 @@ function vlna_a_laska_block_assets(): void
 		switch ($ext) {
 			case 'css':
 				$load = $b['load'] ?? 'normal';
-
-				if (! wp_style_is($handle, 'registered')) {
-					if (defined('WP_DEBUG') && WP_DEBUG) {
-						error_log(sprintf('vlna_a_laska: block style not registered: %s', $handle));
-					}
-					break;
-				}
-
-				if (wp_style_is($handle, 'enqueued')) {
-					if (defined('WP_DEBUG') && WP_DEBUG) {
-						error_log(sprintf('vlna_a_laska: block style already enqueued: %s', $handle));
-					}
-					break;
-				}
-
-				switch ($load) {
-					case 'preload':
-						wp_enqueue_style($handle);
-						wp_style_add_data($handle, 'preload', 'all');
-						break;
-
-					case 'onload':
-						wp_style_add_data($handle, 'media', 'print');
-						wp_style_add_data($handle, 'onload', "this.media='all'");
-						wp_enqueue_style($handle);
-						break;
-
-					default:
-						wp_enqueue_style($handle);
-						break;
-				}
-
+				vlna_a_laska_enqueue_style_with_load($handle, $load);
 				break;
 
 			case 'js':
-				if (! wp_script_is($handle, 'registered')) {
-					if (defined('WP_DEBUG') && WP_DEBUG) {
-						error_log(sprintf('vlna_a_laska: block script not registered: %s', $handle));
-					}
-					break;
-				}
-
-				if (wp_script_is($handle, 'enqueued')) {
-					if (defined('WP_DEBUG') && WP_DEBUG) {
-						error_log(sprintf('vlna_a_laska: block script already enqueued: %s', $handle));
-					}
-					break;
-				}
-
-				wp_enqueue_script($handle);
+				vlna_a_laska_enqueue_script_handle($handle);
 				break;
 
 			default:
-				if (defined('WP_DEBUG') && WP_DEBUG) {
-					error_log(sprintf('vlna_a_laska: block asset has unsupported extension: %s (%s)', $handle, $file));
-				}
+				vlna_a_laska_log(sprintf('block asset has unsupported extension: %s (%s)', $handle, $file));
 				break;
 		}
 	}
