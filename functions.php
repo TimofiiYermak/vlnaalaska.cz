@@ -6,7 +6,7 @@
  * @link https://developer.wordpress.org/themes/basics/theme-functions/
  * @package Vlna a laska
  * @since 1.0.1
- * @version 1.0.6
+ * @version 1.0.7
  */
 
 declare(strict_types=1);
@@ -123,22 +123,27 @@ function vlna_a_laska_get_assets(): array
 {
 	$default_assets = [
 		'styles' => [
-			// Modern-normalize must load first
-			['handle' => 'modern-normalize', 'file' => '/assets/css/modern-normalize.min.css', 'deps' => [], 'enqueue' => true],
-			// Main theme stylesheet should load after normalize
-			['handle' => 'vlna-a-laska-theme-style', 'file' => '/assets/css/theme-style.css', 'deps' => ['modern-normalize'], 'enqueue' => true],
-			// Animate CSS is non-critical — register now but enqueue late in footer
-			['handle' => 'vlna-a-laska-animate-css', 'file' => '/assets/css/animate.css', 'deps' => [], 'enqueue' => false],
+			// Modern-normalize must load first (preload)
+			['handle' => 'modern-normalize', 'file' => '/assets/css/modern-normalize.min.css', 'deps' => [], 'load' => 'preload'],
+			// Main theme stylesheet should load after normalize (preload)
+			['handle' => 'vlna-a-laska-theme-style', 'file' => '/assets/css/theme-style.css', 'deps' => ['modern-normalize'], 'load' => 'preload'],
+			// Animate CSS is non-critical — load via onload (and enqueue late)
+			['handle' => 'vlna-a-laska-animate-css', 'file' => '/assets/css/animate.css', 'deps' => [], 'load' => 'onload'],
 		],
+		// Global scripts (frontend; some used by blocks)
 		'scripts' => [
-			['handle' => 'vlna-a-laska-animate', 'file' => '/assets/js/animate.js', 'deps' => [], 'in_footer' => true, 'defer' => true],
-			['handle' => 'vlna-a-laska-header-sticky', 'file' => '/assets/js/header-sticky.js', 'deps' => [], 'in_footer' => true, 'defer' => true],
-			// Delay loader (temporarily disabled): the loader finds
-			// <script type="text/plain" data-delay-load> tags and replaces them
-			// with real scripts when the browser is idle. This can affect the
-			// timing of Google/advertising scripts and may cause ads to run
-			// before GDPR consent is handled. Commented out for investigation.
-			// ['handle' => 'vlna-delay-loader', 'file' => null, 'deps' => [], 'in_footer' => true],
+			['handle' => 'vlna-a-laska-animate', 'file' => '/assets/js/animate.js', 'deps' => [], 'args' => ['in_footer' => true, 'strategy' => 'defer']],
+		],
+		// Editor-only assets (registered centrally; enqueued only in editor)
+		'editor' => [
+			['handle' => 'vlna-a-laska-editor-style', 'file' => '/assets/css/editor-style.css', 'deps' => [], 'load' => 'normal'],
+		],
+		// Block assets (styles & optional scripts) — enqueued via enqueue_block_assets
+		'blocks' => [
+			['handle' => 'vlna-a-laska-blocks-style', 'file' => '/assets/css/blocks.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'vlna-a-laska-header-blocks', 'file' => '/assets/css/blocks-header.css', 'deps' => ['vlna-a-laska-blocks-style'], 'load' => 'normal'],
+			['handle' => 'vlna-a-laska-header-sticky', 'file' => '/assets/js/header-sticky.js', 'deps' => [], 'args' => ['in_footer' => true, 'strategy' => 'defer']],
+
 		],
 	];
 
@@ -147,18 +152,29 @@ function vlna_a_laska_get_assets(): array
 
 
 /**
- * Enqueue styles only (priority 10).
+ * Register all assets centrally (styles, scripts, editor, blocks).
+ * Registration is done once on init; enqueue functions only enqueue handles.
+ *
+ * @since 1.0.6
+ * @changed 1.0.7 Centralized registration retained; added args handling and safety checks.
  */
-function vlna_a_laska_enqueue_styles(): void
+function vlna_a_laska_register_assets(): void
 {
 	$theme = wp_get_theme();
 	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
 	$assets = vlna_a_laska_get_assets();
-	$styles = $assets['styles'] ?? [];
 
-	foreach ($styles as $style) {
+	// Register styles from styles and editor sections, and only CSS entries from blocks
+	$style_sections = array_merge($assets['styles'] ?? [], $assets['editor'] ?? []);
+	foreach ($assets['blocks'] ?? [] as $b) {
+		$file = $b['file'] ?? '';
+		if (is_string($file) && str_ends_with($file, '.css')) {
+			$style_sections[] = $b;
+		}
+	}
+
+	foreach ($style_sections as $style) {
 		$file = $style['file'] ?? '';
-
 		if ($file) {
 			$info = vlna_resolve_asset($file, $version);
 			if ($info === null) {
@@ -171,24 +187,20 @@ function vlna_a_laska_enqueue_styles(): void
 			$src = '';
 		}
 
-		wp_register_style($style['handle'], $src, $style['deps'] ?? [], $ver);
-		if (! empty($style['enqueue'])) {
-			wp_enqueue_style($style['handle']);
+		$handle = $style['handle'] ?? '';
+		if ($handle && ! wp_style_is($handle, 'registered')) {
+			wp_register_style($handle, $src, $style['deps'] ?? [], $ver);
 		}
 	}
-}
-add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_styles', 10);
 
-
-/**
- * Enqueue scripts only (priority 20) and attach inline loader (disabled).
- */
-function vlna_a_laska_enqueue_scripts(): void
-{
-	$theme = wp_get_theme();
-	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
-	$assets = vlna_a_laska_get_assets();
+	// Register scripts from top-level scripts and JS entries inside blocks
 	$scripts = $assets['scripts'] ?? [];
+	foreach ($assets['blocks'] ?? [] as $b) {
+		$file = $b['file'] ?? '';
+		if (is_string($file) && str_ends_with($file, '.js')) {
+			$scripts[] = $b;
+		}
+	}
 
 	foreach ($scripts as $script) {
 		$file = $script['file'] ?? null;
@@ -198,50 +210,122 @@ function vlna_a_laska_enqueue_scripts(): void
 				continue;
 			}
 			$ver = $info['ver'];
-			wp_register_script($script['handle'], $info['src'], $script['deps'] ?? [], $ver, $script['in_footer'] ?? false);
+			$src = $info['src'];
 		} else {
-			wp_register_script($script['handle'], '', $script['deps'] ?? [], $version, $script['in_footer'] ?? false);
+			$ver = $version;
+			$src = '';
 		}
 
-		if ($script['in_footer'] ?? false) {
-			wp_enqueue_script($script['handle']);
-			if (! empty($script['defer'])) {
-				wp_script_add_data($script['handle'], 'defer', true);
-			}
+		// Use full args array when provided (WP 6.9+ supports passing args),
+		// otherwise use empty array as fallback.
+		$args = is_array($script['args'] ?? null) ? $script['args'] : [];
+
+		$handle = $script['handle'] ?? '';
+		if ($handle && ! wp_script_is($handle, 'registered')) {
+			// Register script. Pass $args as the last parameter (WP 6.9+ accepts args array).
+			wp_register_script($handle, $src, $script['deps'] ?? [], $ver, $args);
 		}
 	}
-
-	// Delay loader remains disabled to avoid interfering with ad/GDPR flows.
-	// Inline loader code is commented out in the manifest handling.
 }
-add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_scripts', 20);
-
-
+add_action('init', 'vlna_a_laska_register_assets');
 
 
 /**
- * Enqueue modern-normalize strictly from local file (no CDN fallback)
+ * Enqueue styles only (priority 10).
+ *
+ * @changed 1.0.7 Adjusted enqueue checks and load strategies.
  */
-function vlna_a_laska_enqueue_cdn_styles(): void
+function vlna_a_laska_enqueue_styles(): void
 {
-	if (is_admin()) {
-		return;
-	}
+	$theme = wp_get_theme();
+	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
+	$assets = vlna_a_laska_get_assets();
+	$styles = $assets['styles'] ?? [];
 
-	if (wp_style_is('modern-normalize', 'enqueued') || wp_style_is('modern-normalize', 'registered')) {
-		return;
-	}
+	foreach ($styles as $style) {
+		$handle = $style['handle'] ?? '';
+		$load = $style['load'] ?? 'normal';
 
-	$local = vlna_theme_path('assets/css/modern-normalize.min.css');
-	if (! is_readable($local)) {
-		return;
-	}
+		if (! $handle) {
+			continue;
+		}
 
-	$ver = filemtime($local) ?: '3.0.1';
-	wp_enqueue_style('modern-normalize', vlna_theme_uri('assets/css/modern-normalize.min.css'), [], $ver);
+		// If not registered, optionally log for debugging and skip
+		if (! wp_style_is($handle, 'registered')) {
+			if (defined('WP_DEBUG') && WP_DEBUG) {
+				error_log(sprintf('vlna_a_laska: style not registered: %s', $handle));
+			}
+			continue;
+		}
+
+		// If already enqueued, optionally log for debugging and skip
+		if (wp_style_is($handle, 'enqueued')) {
+			if (defined('WP_DEBUG') && WP_DEBUG) {
+				error_log(sprintf('vlna_a_laska: style already enqueued: %s', $handle));
+			}
+			continue;
+		}
+
+		switch ($load) {
+			case 'preload':
+				wp_enqueue_style($handle);
+				wp_style_add_data($handle, 'preload', 'all');
+				break;
+
+			case 'onload':
+				wp_style_add_data($handle, 'media', 'print');
+				wp_style_add_data($handle, 'onload', "this.media='all'");
+				wp_enqueue_style($handle);
+				break;
+
+			default:
+				wp_enqueue_style($handle);
+				break;
+		}
+	}
 }
-// modern-normalize is now registered via the main assets manifest in `vlna_a_laska_scripts`.
-// removed: add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_cdn_styles', 5);
+add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_styles', 10);
+
+
+/**
+ * Enqueue scripts only (priority 20) and attach inline loader (disabled).
+ *
+ * @changed 1.0.7 Enqueue-only; logs missing/duplicate scripts.
+ */
+function vlna_a_laska_enqueue_scripts(): void
+{
+	$theme = wp_get_theme();
+	$version = $theme->get('Version') ?: wp_hash(wp_json_encode($theme->get_headers()));
+	$assets = vlna_a_laska_get_assets();
+	$scripts = $assets['scripts'] ?? [];
+
+	// Enqueue only (registration done in vlna_a_laska_register_assets()).
+	foreach ($scripts as $script) {
+		$handle = $script['handle'] ?? '';
+		if (! $handle) {
+			continue;
+		}
+
+		// If not registered, optionally log and skip
+		if (! wp_script_is($handle, 'registered')) {
+			if (defined('WP_DEBUG') && WP_DEBUG) {
+				error_log(sprintf('vlna_a_laska: script not registered: %s', $handle));
+			}
+			continue;
+		}
+
+		// If already enqueued, optionally log and skip
+		if (wp_script_is($handle, 'enqueued')) {
+			if (defined('WP_DEBUG') && WP_DEBUG) {
+				error_log(sprintf('vlna_a_laska: script already enqueued: %s', $handle));
+			}
+			continue;
+		}
+
+		wp_enqueue_script($handle);
+	}
+}
+add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_scripts', 20);
 
 /**
  * Editor styles for block editor
@@ -250,48 +334,150 @@ function vlna_a_laska_enqueue_cdn_styles(): void
  * Enqueue editor styles.
  *
  * @since 1.0.2
- * @changed 1.0.6 Now driven from assets manifest via `vlna_a_laska_assets_manifest`.
- *
+ * @changed 1.0.7 Now reads manifest and applies load strategies; admin-only.
  * @return void
  */
 function vlna_a_laska_editor_style(): void
 {
-	// Keep a small wrapper for backward compatibility; the style is registered
-	// via `vlna_a_laska_scripts` manifest and should be enqueued conditionally.
-	$handle = 'vlna-a-laska-editor-style';
-	if (wp_style_is($handle, 'registered') && ! wp_style_is($handle, 'enqueued')) {
-		wp_enqueue_style($handle);
+	// Only run in admin context. If available, also ensure we are in the block editor.
+	if (! is_admin()) {
+		return;
+	}
+
+	if (function_exists('is_block_editor') && ! is_block_editor()) {
+		return;
+	}
+
+	$assets = vlna_a_laska_get_assets();
+	$editor_styles = $assets['editor'] ?? [];
+
+	foreach ($editor_styles as $style) {
+		$handle = $style['handle'] ?? '';
+		$load = $style['load'] ?? 'normal';
+
+		if (! $handle) {
+			continue;
+		}
+
+		if (! wp_style_is($handle, 'registered')) {
+			if (defined('WP_DEBUG') && WP_DEBUG) {
+				error_log(sprintf('vlna_a_laska: editor style not registered: %s', $handle));
+			}
+			continue;
+		}
+
+		if (wp_style_is($handle, 'enqueued')) {
+			if (defined('WP_DEBUG') && WP_DEBUG) {
+				error_log(sprintf('vlna_a_laska: editor style already enqueued: %s', $handle));
+			}
+			continue;
+		}
+
+		switch ($load) {
+			case 'preload':
+				wp_enqueue_style($handle);
+				wp_style_add_data($handle, 'preload', 'all');
+				break;
+
+			case 'onload':
+				wp_style_add_data($handle, 'media', 'print');
+				wp_style_add_data($handle, 'onload', "this.media='all'");
+				wp_enqueue_style($handle);
+				break;
+
+			default:
+				wp_enqueue_style($handle);
+				break;
+		}
 	}
 }
 add_action('enqueue_block_editor_assets', 'vlna_a_laska_editor_style');
 
 /**
- * Block assets (FSE)
- */
-/**
  * Block assets loader (delegates to the centralized manifest).
  *
  * @since 1.0.3
- * @changed 1.0.6 Now driven from `vlna_a_laska_assets_manifest`.
- *
+ * @changed 1.0.7 Single-pass loader; applies load strategies and logging.
  * @return void
  */
 function vlna_a_laska_block_assets(): void
 {
-	// Wrapper for backward compatibility. Assets are registered in vlna_a_laska_scripts.
-	$handle = 'vlna-a-laska-blocks-style';
-	if (wp_style_is($handle, 'registered') && ! wp_style_is($handle, 'enqueued')) {
-		wp_enqueue_style($handle);
-	}
+	// Enqueue block assets — registration must happen centrally in
+	// `vlna_a_laska_register_assets()`.
 
-	$handle = 'vlna-a-laska-header-blocks';
-	if (wp_style_is($handle, 'registered') && ! wp_style_is($handle, 'enqueued')) {
-		wp_enqueue_style($handle);
-	}
+	$assets = vlna_a_laska_get_assets();
+	$blocks = $assets['blocks'] ?? [];
 
-	$handle = 'vlna-a-laska-header-sticky';
-	if (wp_script_is($handle, 'registered') && ! wp_script_is($handle, 'enqueued')) {
-		wp_enqueue_script($handle);
+	foreach ($blocks as $b) {
+		$file = $b['file'] ?? '';
+		$handle = $b['handle'] ?? '';
+
+		if (! $handle || ! is_string($file)) {
+			continue;
+		}
+
+		$ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+		switch ($ext) {
+			case 'css':
+				$load = $b['load'] ?? 'normal';
+
+				if (! wp_style_is($handle, 'registered')) {
+					if (defined('WP_DEBUG') && WP_DEBUG) {
+						error_log(sprintf('vlna_a_laska: block style not registered: %s', $handle));
+					}
+					break;
+				}
+
+				if (wp_style_is($handle, 'enqueued')) {
+					if (defined('WP_DEBUG') && WP_DEBUG) {
+						error_log(sprintf('vlna_a_laska: block style already enqueued: %s', $handle));
+					}
+					break;
+				}
+
+				switch ($load) {
+					case 'preload':
+						wp_enqueue_style($handle);
+						wp_style_add_data($handle, 'preload', 'all');
+						break;
+
+					case 'onload':
+						wp_style_add_data($handle, 'media', 'print');
+						wp_style_add_data($handle, 'onload', "this.media='all'");
+						wp_enqueue_style($handle);
+						break;
+
+					default:
+						wp_enqueue_style($handle);
+						break;
+				}
+
+				break;
+
+			case 'js':
+				if (! wp_script_is($handle, 'registered')) {
+					if (defined('WP_DEBUG') && WP_DEBUG) {
+						error_log(sprintf('vlna_a_laska: block script not registered: %s', $handle));
+					}
+					break;
+				}
+
+				if (wp_script_is($handle, 'enqueued')) {
+					if (defined('WP_DEBUG') && WP_DEBUG) {
+						error_log(sprintf('vlna_a_laska: block script already enqueued: %s', $handle));
+					}
+					break;
+				}
+
+				wp_enqueue_script($handle);
+				break;
+
+			default:
+				if (defined('WP_DEBUG') && WP_DEBUG) {
+					error_log(sprintf('vlna_a_laska: block asset has unsupported extension: %s (%s)', $handle, $file));
+				}
+				break;
+		}
 	}
 }
 add_action('enqueue_block_assets', 'vlna_a_laska_block_assets');
