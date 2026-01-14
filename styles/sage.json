@@ -1,0 +1,90 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "title": "Sage Branch",
+  "version": 2,
+  "settings": {
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "name": "Primary (Sage)", "color": "#9CAF88", "slug": "primary" },
+        {
+          "name": "Headings (Graphite)",
+          "color": "#3A4737",
+          "slug": "heading"
+        },
+        { "name": "Secondary (Mint)", "color": "#E1EAD9", "slug": "secondary" },
+        {
+          "name": "Background (Milk Foam)",
+          "color": "#F8F9F1",
+          "slug": "background"
+        },
+        { "name": "Accent (Dusty Oak)", "color": "#D4A373", "slug": "accent" },
+        { "name": "Accent Text", "color": "#1D243C", "slug": "accent-text" },
+        { "name": "Body", "color": "#3A4737", "slug": "body" },
+        { "name": "Hover", "color": "#8C9E7A", "slug": "hover" },
+        { "name": "Surface", "color": "#FFFFFF", "slug": "surface" },
+        { "name": "Light", "color": "#FFFFFF", "slug": "light" },
+        { "name": "Outline", "color": "#E1EAD9", "slug": "outline" },
+        { "name": "Neutral", "color": "#CFCFCF", "slug": "neutral" },
+        {
+          "name": "Transparent",
+          "color": "transparent",
+          "slug": "transparent"
+        },
+        {
+          "name": "Current Color",
+          "color": "currentColor",
+          "slug": "currentColor"
+        },
+        { "name": "Inherit", "color": "inherit", "slug": "inherit" }
+      ],
+      "gradients": [
+        {
+          "name": "Sage Flow",
+          "slug": "sage-flow",
+          "gradient": "linear-gradient(90deg, #9CAF88 0%, #E1EAD9 50%, #D4A373 100%)"
+        }
+      ],
+      "duotone": [
+        {
+          "name": "Primary",
+          "slug": "primary",
+          "colors": ["#9CAF88", "#9CAF88"]
+        },
+        {
+          "name": "Heading",
+          "slug": "heading",
+          "colors": ["#3A4737", "#3A4737"]
+        },
+        { "name": "Light", "slug": "light", "colors": ["#FFFFFF", "#FFFFFF"] }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--background)",
+      "text": "rgba(58,71,55,0.8)"
+    },
+    "elements": {
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--primary)",
+          "text": "#FFFFFF"
+        },
+        ":hover": {
+          "color": {
+            "background": "var(--wp--preset--color--hover)",
+            "text": "#FFFFFF"
+          }
+        }
+      },
+      "h1": { "color": { "text": "var(--wp--preset--color--heading)" } },
+      "h2": { "color": { "text": "var(--wp--preset--color--heading)" } },
+      "h3": { "color": { "text": "var(--wp--preset--color--heading)" } },
+      "link": {
+        ":hover": { "color": { "text": "var(--wp--preset--color--hover)" } }
+      }
+    }
+  }
+}

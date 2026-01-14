@@ -1,0 +1,18 @@
+.vlna-top-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    padding: 8px 4% !important;
+    background-color: var(--wp--preset--color--top-bar) !important;
+    width: 100% !important;
+    min-height: auto !important;
+}
+
+/* Состояние для Mobile First */
+@media (max-width: 767px) {
+    .vlna-top-bar {
+        display: none !important;
+    }
+}

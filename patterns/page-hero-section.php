@@ -1,0 +1,23 @@
+<?php
+/**
+ * Title: page-hero-section
+ * Slug: vlna-a-laska/page-hero-section
+ * Inserter: no
+ */
+?>
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:uagb/container {"block_id":"5dd45bdf","minHeightDesktop":20,"minHeightType":"vh","backgroundType":"image","backgroundImageDesktop":{"uploading":false,"date":"2026-01-01T14:27:30.000Z","filename":"img-background-hero.webp","menuOrder":0,"uploadedTo":0,"id":945,"title":"img-background-hero","url":"https://vlnaalaska.cz/wp-content/uploads/2026/01/img-background-hero.webp","link":"https://vlnaalaska.cz/img-background-hero/","alt":"","author":"1","description":"","caption":"","name":"img-background-hero","status":"inherit","modified":"2026-01-01T14:27:30.000Z","mime":"image/webp","type":"image","subtype":"webp","icon":"https://vlnaalaska.cz/wp-includes/images/media/default.svg","dateFormatted":"1. 1. 2026","nonces":{"update":"c503653ec6","delete":"b2878cc97c","edit":"384b38798d"},"editLink":"https://vlnaalaska.cz/wp-admin/post.php?post=945\u0026action=edit","meta":false,"authorName":"admin3838","authorLink":"https://vlnaalaska.cz/wp-admin/profile.php","filesizeInBytes":40446,"filesizeHumanReadable":"39 KB","context":"","height":932,"width":1022,"orientation":"landscape","sizes":{"thumbnail":{"height":150,"width":150,"url":"https://vlnaalaska.cz/wp-content/uploads/2026/01/img-background-hero-150x150.webp","orientation":"landscape"},"medium":{"height":274,"width":300,"url":"https://vlnaalaska.cz/wp-content/uploads/2026/01/img-background-hero-300x274.webp","orientation":"landscape"},"full":{"url":"https://vlnaalaska.cz/wp-content/uploads/2026/01/img-background-hero.webp","height":932,"width":1022,"orientation":"landscape"}},"compat":{"item":"\u003cinput type=\u0022hidden\u0022 name=\u0022attachments[945][menu_order]\u0022 value=\u00220\u0022 /\u003e\u003cp class=\u0022media-types media-types-required-info\u0022\u003e\u003cspan class=\u0022required-field-message\u0022\u003eVyžadované informace jsou označeny \u003cspan class=\u0022required\u0022\u003e*\u003c/span\u003e\u003c/span\u003e\u003c/p\u003e\u003ctable class=\u0022compat-attachment-fields\u0022\u003e\t\t\u003ctr class='compat-field-fbv'\u003e\t\t\t\u003cth scope='row' class='label'\u003e\u003clabel for='attachments-945-fbv'\u003e\u003cspan class='alignleft'\u003eFileBird složka:\u003c/span\u003e\u003cbr class='clear' /\u003e\u003c/label\u003e\u003c/th\u003e\n\t\t\t\u003ctd class='field'\u003e\u003cdiv class='fbv-attachment-edit-wrapper' data-folder-id='2' data-attachment-id='945'\u003e\u003cinput readonly type='text' value='Backgrounds'/\u003e\u003c/div\u003e\u003cp class='help'\u003eClick on the folder name to move this file to another folder\u003c/p\u003e\u003c/td\u003e\n\t\t\u003c/tr\u003e\n\t\t\u003ctr\u003e\u003ctd\u003e\u003c/td\u003e\u003ctd\u003e\u003clabel\u003e\u003cinput type=\u0022checkbox\u0022 name=\u0022attachments[945][rank_math_media_exclude_sitemap]\u0022  /\u003e Vyloučit tuto přílohu/obrázek z mapy stránek\u003c/label\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e","meta":""}},"backgroundPositionDesktop":{"x":0.47,"y":0.49},"backgroundImageColor":"#111827","variationSelected":true,"isBlockRootParent":true,"overlayType":"color","overlayOpacity":0.4,"textColor":"#F5F7FA","containerBorderStyle":"none"} -->
+<div class="wp-block-uagb-container uagb-block-5dd45bdf alignfull uagb-is-root-container"><div class="uagb-container-inner-blocks-wrap"><!-- wp:post-title {"textAlign":"center","level":1,"textColor":"accent-text"} /-->
+
+<!-- wp:pullquote {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px"}}},"fontSize":"x-small"} -->
+<figure class="wp-block-pullquote has-x-small-font-size" style="padding-top:20px;padding-bottom:20px"><blockquote><p><?php /* Translators: 1. is the start of a 'em' HTML element, 2. is a 'br' HTML element, 3. is the end of a 'em' HTML element */ 
+echo sprintf( esc_html__( '%1$sPřehled důležitých informací, které se vám mohou hodit před nákupem i po něm.%2$sSnažíme se vše vysvětlit jednoduše, lidsky a bez zbytečných složitostí.%3$s', 'vlna-a-laska' ), '<em>', '<br>', '</em>' ); ?></p></blockquote></figure>
+<!-- /wp:pullquote --></div></div>
+<!-- /wp:uagb/container -->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0px"},"padding":{"top":"0","bottom":"0"},"blockGap":"var:preset|spacing|x-large"}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:0px;padding-top:0;padding-bottom:0"><!-- wp:post-content {"layout":{"type":"default"}} /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

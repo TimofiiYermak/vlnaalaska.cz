@@ -1,0 +1,14 @@
+.vlna-top-bar .uagb-icon-list__wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    margin: 0 !important;
+}
+
+.vlna-top-bar .uagb-icon-list__label {
+    font-size: 0.75rem !important;
+    line-height: 1 !important;
+    color: #FDF9F3 !important;
+    font-family: 'Nunito Sans', sans-serif !important;
+    white-space: nowrap !important;
+}

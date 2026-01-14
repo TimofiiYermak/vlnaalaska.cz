@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "title": "Sage — Blur",
+  "version": 2,
+  "settings": {
+    "custom": {
+      "imageBlur": "6px",
+      "imageBlurHeavy": "12px"
+    }
+  },
+  "styles": {
+    "blocks": {
+      "core/image": {
+        "spacing": {
+          "margin": { "bottom": "0" }
+        },
+        "elements": {
+          "image": {
+            "styles": {
+              "/*usage*/": "Use --wp--custom--imageBlur as CSS filter: filter: blur(var(--wp--custom--imageBlur))"
+            }
+          }
+        }
+      }
+    }
+  }
+}

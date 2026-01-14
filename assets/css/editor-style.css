@@ -1,8 +1,77 @@
 #ast-block-templates-button-wrap {
-    display: none !important;
+  display: none !important;
 }
 
 /*Reset Default Blocks Gap*/
 body.editor-styles-wrapper .wp-site-blocks > * {
-    margin-block-start: 0;
+  margin-block-start: 0;
+}
+/* 1. БАЗОВОЕ СОСТОЯНИЕ (Mobile First) */
+.vlna-top-bar {
+  display: none !important;
+}
+
+/* 2. TABLET & DESKTOP (от 768px) */
+@media (min-width: 768px) {
+  .vlna-top-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    /* justify-content: space-between здесь ключевой для SEO-структуры, 
+           но мы подстрахуем его через выравнивание элементов */
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+
+    padding: 8px 4% !important;
+    background-color: var(--wp--preset--color--top-bar) !important;
+    width: 100% !important;
+  }
+
+  /* Список (Лево) */
+  .vlna-top-bar .uagb-block-1932028d {
+    flex: 0 1 auto !important;
+  }
+
+  .vlna-top-bar .uagb-icon-list__wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+
+  /* КНОПКИ (Право) — Решающий блок */
+  .vlna-top-bar .uagb-block-d897646b {
+    /* Убираем фиксированную ширину Spectra и толкаем блок вправо */
+    flex: 1 1 auto !important;
+    display: flex !important;
+    justify-content: flex-end !important; /* Это и есть align-right для родителя кнопок */
+    margin: 0 !important;
+  }
+
+  .vlna-top-bar .uagb-buttons__wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important; /* Дублируем для надежности */
+    gap: 25px !important;
+    width: auto !important; /* Чтобы враппер не растягивался на весь экран */
+  }
+
+  /* Текст и ссылки */
+  .vlna-top-bar .uagb-icon-list__label,
+  .vlna-top-bar .uagb-button__link {
+    font-size: 0.75rem !important;
+    line-height: 1 !important;
+    color: #fdf9f3 !important;
+    font-family: "Nunito Sans", sans-serif !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+  }
+}
+
+/* Сброс мусора Spectra */
+.vlna-top-bar .uagb-buttons-repeater {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }

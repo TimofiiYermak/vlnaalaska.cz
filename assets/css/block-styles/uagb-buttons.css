@@ -1,0 +1,28 @@
+.vlna-top-bar .uagb-block-d897646b {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin: 0 !important;
+}
+
+.vlna-top-bar .uagb-buttons__wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    gap: 25px !important;
+}
+
+.vlna-top-bar .uagb-button__link {
+    font-size: 0.75rem !important;
+    color: #FDF9F3 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    font-family: 'Nunito Sans', sans-serif !important;
+}
+
+.vlna-top-bar .uagb-buttons-repeater {
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}

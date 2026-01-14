@@ -6,7 +6,7 @@
  * @link https://developer.wordpress.org/themes/basics/theme-functions/
  * @package Vlna a laska
  * @since 1.0.1
- * @version 1.0.8
+ * @version 1.0.10
  */
 
 declare(strict_types=1);
@@ -88,7 +88,17 @@ function vlna_a_laska_setup(): void
 	}
 }
 
-add_action('after_setup_theme', 'vlna_a_laska_setup');
+/**
+ * Unified after_setup_theme entrypoint.
+ * Calls theme setup and includes in a single handler to keep one anchor point.
+ * @since 1.0.9
+ */
+function vlna_a_laska_after_setup(): void
+{
+	vlna_a_laska_setup();
+	vlna_a_laska_includes();
+}
+add_action('after_setup_theme', 'vlna_a_laska_after_setup');
 
 /**
  * Include core init if present
@@ -101,23 +111,10 @@ function vlna_a_laska_includes(): void
 	vlna_require_if_readable($path);
 }
 
-add_action('after_setup_theme', 'vlna_a_laska_includes');
 
 /**
- * Enqueue scripts and styles for frontend
- */
-/**
- * Enqueue scripts and styles for frontend and block editor.
- *
+ * Assets manifest and enqueue helpers.
  * @since 1.0.2
- * @changed 1.0.6 Modern-normalize moved here and asset config centralized.
- *
- * @return void
- */
-/**
- * Return default assets manifest and allow filtering.
- *
- * @return array
  */
 function vlna_a_laska_get_assets(): array
 {
@@ -141,144 +138,15 @@ function vlna_a_laska_get_assets(): array
 		// Block assets (styles & optional scripts) — enqueued via enqueue_block_assets
 		'blocks' => [
 			['handle' => 'vlna-a-laska-blocks-style', 'file' => '/assets/css/blocks.css', 'deps' => [], 'load' => 'normal'],
-			['handle' => 'vlna-a-laska-header-blocks', 'file' => '/assets/css/blocks-header.css', 'deps' => ['vlna-a-laska-blocks-style'], 'load' => 'normal'],
-			['handle' => 'vlna-a-laska-header-sticky', 'file' => '/assets/js/header-sticky.js', 'deps' => [], 'args' => ['in_footer' => true, 'strategy' => 'defer']],
-
+			['handle' => 'vlna-a-laska-header-blocks', 'file' => '/assets/css/block-styles/blocks-header.css', 'deps' => ['vlna-a-laska-blocks-style'], 'load' => 'normal'],
+			['handle' => 'uagb-buttons', 'file' => '/assets/css/block-styles/uagb-buttons.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'uagb-container', 'file' => '/assets/css/block-styles/uagb-container.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'uagb-icon-list', 'file' => '/assets/css/block-styles/uagb-icon-list.css', 'deps' => [], 'load' => 'normal'],
 		],
 	];
 
 	return (array) apply_filters('vlna_a_laska_assets_manifest', $default_assets);
 }
-
-
-/**
- * Utilities: theme version and small helpers for registering/enqueuing assets
- */
-function vlna_a_laska_get_theme_version(): string
-{
-	static $ver = null;
-	if ($ver !== null) {
-		return $ver;
-	}
-	$theme = wp_get_theme();
-	$ver = (string) ($theme->get('Version') ?: wp_hash(wp_json_encode(method_exists($theme, 'get_headers') ? $theme->get_headers() : $theme)));
-	return $ver;
-}
-
-function vlna_a_laska_log(string $msg): void
-{
-	if (defined('WP_DEBUG') && WP_DEBUG) {
-		error_log(sprintf('vlna_a_laska: %s', $msg));
-	}
-}
-
-function vlna_a_laska_register_style_from_manifest(array $item, string $fallback_version): void
-{
-	$handle = $item['handle'] ?? '';
-	$file = $item['file'] ?? '';
-	if (! $handle) {
-		return;
-	}
-	if (wp_style_is($handle, 'registered')) {
-		return;
-	}
-	if ($file) {
-		$info = vlna_resolve_asset($file, $fallback_version);
-		if ($info === null) {
-			vlna_a_laska_log(sprintf('style file not found for registration: %s (%s)', $handle, $file));
-			return;
-		}
-		$src = $info['src'];
-		$ver = $info['ver'];
-	} else {
-		$src = '';
-		$ver = $fallback_version;
-	}
-	wp_register_style($handle, $src, $item['deps'] ?? [], $ver);
-}
-
-function vlna_a_laska_register_script_from_manifest(array $item, string $fallback_version): void
-{
-	$handle = $item['handle'] ?? '';
-	$file = $item['file'] ?? '';
-	if (! $handle) {
-		return;
-	}
-	if (wp_script_is($handle, 'registered')) {
-		return;
-	}
-	if ($file) {
-		$info = vlna_resolve_asset($file, $fallback_version);
-		if ($info === null) {
-			vlna_a_laska_log(sprintf('script file not found for registration: %s (%s)', $handle, $file));
-			return;
-		}
-		$src = $info['src'];
-		$ver = $info['ver'];
-	} else {
-		$src = '';
-		$ver = $fallback_version;
-	}
-	$args = is_array($item['args'] ?? null) ? $item['args'] : [];
-	wp_register_script($handle, $src, $item['deps'] ?? [], $ver, $args);
-}
-
-function vlna_a_laska_can_enqueue_style(string $handle): bool
-{
-	if (! wp_style_is($handle, 'registered')) {
-		vlna_a_laska_log(sprintf('style not registered: %s', $handle));
-		return false;
-	}
-	if (wp_style_is($handle, 'enqueued')) {
-		vlna_a_laska_log(sprintf('style already enqueued: %s', $handle));
-		return false;
-	}
-	return true;
-}
-
-function vlna_a_laska_can_enqueue_script(string $handle): bool
-{
-	if (! wp_script_is($handle, 'registered')) {
-		vlna_a_laska_log(sprintf('script not registered: %s', $handle));
-		return false;
-	}
-	if (wp_script_is($handle, 'enqueued')) {
-		vlna_a_laska_log(sprintf('script already enqueued: %s', $handle));
-		return false;
-	}
-	return true;
-}
-
-function vlna_a_laska_enqueue_style_with_load(string $handle, string $load = 'normal'): void
-{
-	if (! vlna_a_laska_can_enqueue_style($handle)) {
-		return;
-	}
-	switch ($load) {
-		case 'preload':
-			wp_enqueue_style($handle);
-			wp_style_add_data($handle, 'preload', 'all');
-			break;
-		case 'onload':
-			wp_style_add_data($handle, 'media', 'print');
-			wp_style_add_data($handle, 'onload', "this.media='all'");
-			wp_enqueue_style($handle);
-			break;
-		default:
-			wp_enqueue_style($handle);
-			break;
-	}
-}
-
-function vlna_a_laska_enqueue_script_handle(string $handle): void
-{
-	if (! vlna_a_laska_can_enqueue_script($handle)) {
-		return;
-	}
-	wp_enqueue_script($handle);
-}
-
-
 
 /**
  * Register all assets centrally (styles, scripts, editor, blocks).
@@ -316,8 +184,6 @@ function vlna_a_laska_register_assets(): void
 		vlna_a_laska_register_script_from_manifest($script, $version);
 	}
 }
-add_action('init', 'vlna_a_laska_register_assets');
-
 
 /**
  * Enqueue styles only (priority 10).
@@ -338,8 +204,7 @@ function vlna_a_laska_enqueue_styles(): void
 		vlna_a_laska_enqueue_style_with_load($handle, $load);
 	}
 }
-add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_styles', 10);
-
+add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_assets', 10);
 
 /**
  * Enqueue scripts only (priority 20) and attach inline loader (disabled).
@@ -360,7 +225,17 @@ function vlna_a_laska_enqueue_scripts(): void
 		vlna_a_laska_enqueue_script_handle($handle);
 	}
 }
-add_action('wp_enqueue_scripts', 'vlna_a_laska_enqueue_scripts', 20);
+
+/**
+ * Single wp_enqueue_scripts handler that delegates to styles and scripts enqueuers.
+ * Keeps a single action bound to `wp_enqueue_scripts` while preserving order.
+ * @since 1.0.9
+ */
+function vlna_a_laska_enqueue_assets(): void
+{
+	vlna_a_laska_enqueue_styles();
+	vlna_a_laska_enqueue_scripts();
+}
 
 /**
  * Editor styles for block editor
@@ -442,27 +317,49 @@ add_action('enqueue_block_assets', 'vlna_a_laska_block_assets');
 /**
  * Plugin compatibility tweaks
  */
+/**
+ * Combined init handler — central entry for lightweight init tasks.
+ *
+ * Вызывает вспомогательные инициализаторы, ранее привязанные к `init`.
+ * Служит единой точкой входа для простых хук-обработчиков.
+ * @since 1.0.8
+ */
+function vlna_a_laska_init(): void
+{
+	// Plugin compatibility tweaks (kept as a helper, not directly hooked).
+	vlna_a_laska_plugin_compat();
+
+	// Register assets centrally.
+	vlna_a_laska_register_assets();
+	// Handle WooCommerce email filters from central init wrapper.
+	vlna_a_laska_woocommerce_email();
+}
+add_action('init', 'vlna_a_laska_init');
+
+/**
+ * Disable default core block patterns — optional preference for this theme.
+ * Removing support on init keeps patterns hidden from inserter.
+ */
+add_action('init', static function (): void {
+	remove_theme_support('core-block-patterns');
+}, 20);
+
+/**
+ * Plugin compatibility tweaks (helper called from `vlna_a_laska_init`).
+ * @since 1.0.2
+ * @changed 1.0.8 Converted to helper and invoked from `vlna_a_laska_init`.
+ */
 function vlna_a_laska_plugin_compat(): void
 {
 	add_filter('uagb_enable_redirect_activation', static fn(): bool => false);
 	add_filter('woocommerce_enable_setup_wizard', static fn(): bool => false);
-	add_filter('wp_kses_allowed_html', static fn(array $tags): array => $tags, 10);
 }
-add_action('init', 'vlna_a_laska_plugin_compat');
 
 /**
- * Skip Elementor redirect o n admin_init
+ * Skip Elementor redirect on admin_init
+ * Removed no-op check — kept intentionally empty previously.
+ * If Elementor-specific admin tweaks are required, implement here.
  */
-add_action('admin_init', static function (): void {
-	if (! did_action('elementor/loaded') || ! class_exists('\\Elementor\\Plugin')) {
-		return;
-	}
-
-	$elementor = \Elementor\Plugin::instance();
-	if (! isset($elementor->admin)) {
-		return;
-	}
-});
 
 /**
  * WooCommerce email from theme mods
@@ -479,7 +376,6 @@ function vlna_a_laska_woocommerce_email(): void
 	add_filter('woocommerce_email_from_name', static fn($name) => $email_name);
 	add_filter('woocommerce_email_from_address', static fn($addr) => $email_address);
 }
-add_action('init', 'vlna_a_laska_woocommerce_email');
 
 /**
  * WooCommerce email helper
@@ -505,6 +401,83 @@ function vlna_a_laska_get_wc_email_setting(string $setting, ?string $value = nul
 }
 
 /**
+ * Customizer: expose WooCommerce email sender settings for easy editing.
+ *
+ * Adds two settings/controls: `woocommerce_email_from_name` and
+ * `woocommerce_email_from_address` (capability `manage_options`).
+ * @since 1.0.8
+ */
+function vlna_a_laska_customize_register(WP_Customize_Manager $wp_customize): void
+{
+	$defaults = vlna_a_laska_wc_email_defaults();
+
+	$section_id = 'vlna_a_laska_wc_emails';
+	$wp_customize->add_section($section_id, [
+		'title' => __('WooCommerce Email Sender', 'vlna-a-laska'),
+		'priority' => 160,
+		'capability' => 'manage_options',
+	]);
+
+	$wp_customize->add_setting('woocommerce_email_from_name', [
+		'default' => $defaults['name'],
+		'sanitize_callback' => 'sanitize_text_field',
+		'capability' => 'manage_options',
+		'transport' => 'refresh',
+	]);
+	$wp_customize->add_control('woocommerce_email_from_name', [
+		'label' => __('Email sender name', 'vlna-a-laska'),
+		'section' => $section_id,
+		'type' => 'text',
+	]);
+
+	$wp_customize->add_setting('woocommerce_email_from_address', [
+		'default' => $defaults['address'],
+		'sanitize_callback' => 'sanitize_text_field',
+		'capability' => 'manage_options',
+		'transport' => 'refresh',
+	]);
+	$wp_customize->add_control('woocommerce_email_from_address', [
+		'label' => __('Email sender address', 'vlna-a-laska'),
+		'section' => $section_id,
+		'type' => 'email',
+	]);
+}
+add_action('customize_register', 'vlna_a_laska_customize_register');
+
+/**
+ * Admin audit notice: show current theme_mod values for WooCommerce email sender.
+ * Visible only to users with `manage_options`.
+ * This helps audit current runtime values without direct DB inspection.
+ * @since 1.0.8
+ */
+function vlna_a_laska_admin_audit_wc_email(): void
+{
+	if (! current_user_can('manage_options')) {
+		return;
+	}
+
+	$defaults = vlna_a_laska_wc_email_defaults();
+
+	$name = (string) get_theme_mod('woocommerce_email_from_name', $defaults['name']);
+	$address = (string) get_theme_mod('woocommerce_email_from_address', $defaults['address']);
+
+	$name_match = $name === $defaults['name'] ? 'default' : 'custom';
+	$addr_match = $address === $defaults['address'] ? 'default' : 'custom';
+
+	$customize_link = admin_url('customize.php?autofocus[section]=vlna_a_laska_wc_emails');
+
+	printf(
+		'<div class="notice notice-info is-dismissible"><p><strong>Vlna a Láska:</strong> WooCommerce email sender — name: <code>%s</code> (%s), address: <code>%s</code> (%s). <a href="%s">Открыть в Customizer</a></p></div>',
+		esc_html($name),
+		esc_html($name_match),
+		esc_html($address),
+		esc_html($addr_match),
+		esc_url($customize_link)
+	);
+}
+add_action('admin_notices', 'vlna_a_laska_admin_audit_wc_email');
+
+/**
  * Hide core/home-link on front page
  */
 /**
@@ -517,10 +490,7 @@ function vlna_a_laska_get_wc_email_setting(string $setting, ?string $value = nul
  */
 function vlna_a_laska_hide_home_link(string $content, array $block): string
 {
-	if (is_admin()) {
-		return $content;
-	}
-	if (! is_front_page()) {
+	if (is_admin() || ! is_front_page()) {
 		return $content;
 	}
 	if (($block['blockName'] ?? null) === 'core/home-link') {
@@ -538,38 +508,29 @@ add_filter('render_block', 'vlna_a_laska_hide_home_link', 10, 2);
 add_filter('should_load_separate_core_block_assets', '__return_false');
 
 /**
- * Defer local scripts, delay heavy 3rd-party scripts
+ * Preload fonts and logo/LCP image.
+ *
+ * Read font files from `settings.typography.fontFamilies` in theme.json.
+ * Accepts `file:` prefixed theme-relative entries and absolute http(s) URLs.
  */
-// script_loader_tag filter removed — deferring/ delaying scripts handled
-// explicitly by theme's asset manifest and by marking third-party scripts
-// with `data-delay-load` server-side where appropriate.
-
-/**
- * Footer loader for delayed scripts
- */
-// Footer loader is now registered as an inline script via the main asset manifest
-// and attached to handle `vlna-delay-loader` in `vlna_a_laska_scripts`.
-
-/**
- * Preload fonts and logo/LCP image
- */
-add_action('wp_head', static function (): void {
-	if (is_admin()) {
+function vlna_a_laska_preload_fonts(): void
+{
+	if (vlna_a_laska_is_admin_area()) {
 		return;
 	}
 
-	$fonts = [
-		'assets/fonts/poppins/poppins-semibold.woff2',
-		'assets/fonts/poppins/poppins-medium.woff2',
-		'assets/fonts/poppins/poppins-regular.woff2',
-	];
+	$fonts = vlna_a_laska_extract_font_sources_from_theme_json();
+
+	if (empty($fonts)) {
+		$fonts = [
+			'assets/fonts/poppins/poppins-semibold.woff2',
+			'assets/fonts/poppins/poppins-medium.woff2',
+			'assets/fonts/poppins/poppins-regular.woff2',
+		];
+	}
 
 	foreach ($fonts as $f) {
-		$path = vlna_theme_path($f);
-		if (is_readable($path)) {
-			$url = vlna_theme_uri($f);
-			printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url($url));
-		}
+		vlna_a_laska_print_preload_font($f);
 	}
 
 	$logo_id = (int) get_theme_mod('custom_logo');
@@ -584,13 +545,14 @@ add_action('wp_head', static function (): void {
 	if ($lcp !== '') {
 		printf('<link rel="preload" as="image" href="%s">', esc_url($lcp));
 	}
-}, 1);
+}
+add_action('wp_head', 'vlna_a_laska_preload_fonts', 1);
 
 /**
  * Enhance image attributes (width/height/fetchpriority)
  */
 add_filter('wp_get_attachment_image_attributes', static function (array $attr, $attachment = null, $size = null): array {
-	if (is_admin()) {
+	if (vlna_a_laska_is_admin_area()) {
 		return $attr;
 	}
 
@@ -624,7 +586,6 @@ add_filter('wp_get_attachment_image_attributes', static function (array $attr, $
 	return $attr;
 }, 11, 3);
 
-
 /**
  * Helper: return theme directory path (server-side)
  * Use `VLNA_THEME_DIR` only; avoid creating other THEME_DIR constants.
@@ -649,7 +610,6 @@ function vlna_theme_uri(string $path = ''): string
 {
 	return VLNA_THEME_URI . ltrim($path, '/\\');
 }
-
 
 /**
  * Require a file if readable.
@@ -704,3 +664,290 @@ function vlna_resolve_asset(?string $file, string $fallback_version): ?array
 
 	return ['path' => $path, 'src' => $src, 'ver' => $ver];
 }
+
+/**
+ * Utilities: theme version and small helpers for registering/enqueuing assets
+ *
+ * Сборник утилит, используемых при регистрации/подключении ассетов: получение
+ * версии темы, логирование при WP_DEBUG, регистрация/проверки/enqueue-обёртки.
+ * Все функции были введены в версии 1.0.8.
+ */
+
+/**
+ * Get the theme version used as a fallback or cache-buster.
+ * @since 1.0.8
+ */
+function vlna_a_laska_get_theme_version(): string
+{
+	static $ver = null;
+	if ($ver !== null) {
+		return $ver;
+	}
+	$theme = wp_get_theme();
+	$ver = (string) ($theme->get('Version') ?: wp_hash(wp_json_encode(method_exists($theme, 'get_headers') ? $theme->get_headers() : $theme)));
+	return $ver;
+}
+
+/**
+ * Log a debug message when WP_DEBUG is enabled.
+ * @since 1.0.8
+ */
+function vlna_a_laska_log(string $msg): void
+{
+	if (defined('WP_DEBUG') && WP_DEBUG) {
+		error_log(sprintf('vlna_a_laska: %s', $msg));
+	}
+}
+
+/**
+ * Register a style defined in the assets manifest.
+ * @since 1.0.8
+ */
+function vlna_a_laska_register_style_from_manifest(array $item, string $fallback_version): void
+{
+	$handle = $item['handle'] ?? '';
+	$file = $item['file'] ?? '';
+	if (! $handle) {
+		return;
+	}
+	if (wp_style_is($handle, 'registered')) {
+		return;
+	}
+	$prepared = vlna_a_laska_prepare_manifest_asset($item, $fallback_version);
+	if ($prepared === null) {
+		vlna_a_laska_log(sprintf('style file not found for registration: %s (%s)', $handle, $file));
+		return;
+	}
+	wp_register_style($handle, $prepared['src'], $item['deps'] ?? [], $prepared['ver']);
+}
+
+/**
+ * Register a script defined in the assets manifest.
+ * Note: accepts `args` entry in manifest; introduced in this form in 1.0.8.
+ * @since 1.0.8
+ */
+function vlna_a_laska_register_script_from_manifest(array $item, string $fallback_version): void
+{
+	$handle = $item['handle'] ?? '';
+	$file = $item['file'] ?? '';
+	if (! $handle) {
+		return;
+	}
+	if (wp_script_is($handle, 'registered')) {
+		return;
+	}
+	$prepared = vlna_a_laska_prepare_manifest_asset($item, $fallback_version);
+	if ($prepared === null) {
+		vlna_a_laska_log(sprintf('script file not found for registration: %s (%s)', $handle, $file));
+		return;
+	}
+	$args = is_array($item['args'] ?? null) ? $item['args'] : [];
+	// Backwards-compatible: manifest may provide an args array. Extract boolean `in_footer` if present.
+	$in_footer = $args['in_footer'] ?? false;
+	wp_register_script($handle, $prepared['src'], $item['deps'] ?? [], $prepared['ver'], (bool) $in_footer);
+}
+
+/**
+ * Check whether a style can be enqueued (registered + not already enqueued).
+ * @since 1.0.8
+ */
+function vlna_a_laska_can_enqueue_style(string $handle): bool
+{
+	if (! wp_style_is($handle, 'registered')) {
+		vlna_a_laska_log(sprintf('style not registered: %s', $handle));
+		return false;
+	}
+	if (wp_style_is($handle, 'enqueued')) {
+		vlna_a_laska_log(sprintf('style already enqueued: %s', $handle));
+		return false;
+	}
+	return true;
+}
+
+/**
+ * Check whether a script can be enqueued (registered + not already enqueued).
+ * @since 1.0.8
+ */
+function vlna_a_laska_can_enqueue_script(string $handle): bool
+{
+	if (! wp_script_is($handle, 'registered')) {
+		vlna_a_laska_log(sprintf('script not registered: %s', $handle));
+		return false;
+	}
+	if (wp_script_is($handle, 'enqueued')) {
+		vlna_a_laska_log(sprintf('script already enqueued: %s', $handle));
+		return false;
+	}
+	return true;
+}
+
+/**
+ * Enqueue a style and apply load strategy (preload/onload/normal).
+ * @since 1.0.8
+ */
+function vlna_a_laska_enqueue_style_with_load(string $handle, string $load = 'normal'): void
+{
+	if (! vlna_a_laska_can_enqueue_style($handle)) {
+		return;
+	}
+	switch ($load) {
+		case 'preload':
+			wp_enqueue_style($handle);
+			wp_style_add_data($handle, 'preload', 'all');
+			break;
+		case 'onload':
+			wp_style_add_data($handle, 'media', 'print');
+			wp_style_add_data($handle, 'onload', "this.media='all'");
+			wp_enqueue_style($handle);
+			break;
+		default:
+			wp_enqueue_style($handle);
+			break;
+	}
+}
+
+/**
+ * Enqueue a registered script handle.
+ * @since 1.0.8
+ */
+function vlna_a_laska_enqueue_script_handle(string $handle): void
+{
+	if (! vlna_a_laska_can_enqueue_script($handle)) {
+		return;
+	}
+	wp_enqueue_script($handle);
+}
+
+/**
+ * Utilities extracted from repeated code patterns.
+ *
+ * - `vlna_a_laska_load_theme_json`: cached loader for theme.json
+ * - `vlna_a_laska_extract_font_sources_from_theme_json`: extract font srcs
+ * - `vlna_a_laska_print_preload_font`: print a single preload link for file or URL
+ *
+ * These helpers centralize repeated parsing/normalization logic used in
+ * `vlna_a_laska_preload_fonts()` and related areas.
+ * @since 1.0.9
+ */
+function vlna_a_laska_load_theme_json(): ?array
+{
+	static $cache = null;
+	if ($cache !== null) {
+		return $cache;
+	}
+	$theme_json = vlna_theme_path('theme.json');
+	if (! is_readable($theme_json)) {
+		$cache = null;
+		return null;
+	}
+	$decoded = json_decode((string) file_get_contents($theme_json), true);
+	if (! is_array($decoded)) {
+		$cache = null;
+		return null;
+	}
+	$cache = $decoded;
+	return $cache;
+}
+
+function vlna_a_laska_extract_font_sources_from_theme_json(): array
+{
+	$fonts = [];
+	$decoded = vlna_a_laska_load_theme_json();
+	if (! is_array($decoded)) {
+		return $fonts;
+	}
+	$families = $decoded['settings']['typography']['fontFamilies'] ?? null;
+	if (! is_array($families)) {
+		return $fonts;
+	}
+	foreach ($families as $family) {
+		$fontFace = $family['fontFace'] ?? null;
+		if (! is_array($fontFace)) {
+			continue;
+		}
+		foreach ($fontFace as $face) {
+			$srcs = $face['src'] ?? [];
+			if (! is_array($srcs)) {
+				continue;
+			}
+			foreach ($srcs as $s) {
+				if (! is_string($s)) {
+					continue;
+				}
+				if (str_starts_with($s, 'file:')) {
+					$s = substr($s, 5);
+				}
+				$s = ltrim($s, './');
+				if (str_contains($s, '.woff') || str_contains($s, '.woff2') || str_starts_with($s, 'http://') || str_starts_with($s, 'https://')) {
+					$fonts[] = $s;
+				}
+			}
+		}
+		if (! empty($fonts)) {
+			break;
+		}
+	}
+	return $fonts;
+}
+
+function vlna_a_laska_print_preload_font(string $f): void
+{
+	$url = '';
+	$file_path = vlna_theme_path($f);
+	if (is_readable($file_path)) {
+		$url = vlna_theme_uri($f);
+	} elseif (str_starts_with($f, 'http://') || str_starts_with($f, 'https://')) {
+		$url = $f;
+	} else {
+		return;
+	}
+	printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url($url));
+}
+
+/**
+ * Prepare asset `src` and `ver` from a manifest item.
+ * Returns null when a referenced file is present but missing/unreadable.
+ * @since 1.0.9
+ * @param array $item Manifest item with optional `file` key.
+ * @param string $fallback_version
+ * @return array{src:string,ver:mixed}|null
+ */
+function vlna_a_laska_prepare_manifest_asset(array $item, string $fallback_version): ?array
+{
+	$file = $item['file'] ?? '';
+	if ($file) {
+		$info = vlna_resolve_asset($file, $fallback_version);
+		if ($info === null) {
+			return null;
+		}
+		return ['src' => $info['src'], 'ver' => $info['ver']];
+	}
+	return ['src' => '', 'ver' => $fallback_version];
+}
+
+// header-sticky module removed; no module-specific script tag filter needed
+
+/**
+ * Return the theme-default values for WooCommerce email sender.
+ * Centralized to avoid duplication across functions.
+ * @since 1.0.9
+ * @return array{name:string,address:string}
+ */
+function vlna_a_laska_wc_email_defaults(): array
+{
+	return [
+		'name' => 'Váš team VlnaALáska.cz',
+		'address' => 'info@vlnaalaska.cz',
+	];
+}
+
+/**
+ * Wrapper for admin-area detection used across the theme.
+ * Abstracted so future admin-detection tweaks live in one place.
+ * @since 1.0.9
+ */
+function vlna_a_laska_is_admin_area(): bool
+{
+	return is_admin();
+}
+// Disable WooCommerce block patterns

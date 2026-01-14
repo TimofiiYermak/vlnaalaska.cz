@@ -1,0 +1,397 @@
+/* 1. ЛОГОТИП (без изменений) */
+.vlna-header-logo {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+/* ПОЛИРОВКА МОБИЛЬНОГО МЕНЮ (OVERLAY) */
+
+/* МОБИЛЬНЫЙ ОВЕРЛЕЙ: (управляется внутри медиазапроса ниже) */
+/* Оверлей теперь настраивается в @media (max-width: 781px) */
+
+/* 2. Центрируем все списки и убираем отступы */
+.is-menu-open .wp-block-navigation__responsive-container-content,
+.is-menu-open .wp-block-navigation__container,
+.is-menu-open .wp-block-navigation-item {
+  width: 100% !important;
+  text-align: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 3. Стилизация пунктов меню первого уровня */
+.is-menu-open .wp-block-navigation-item__content {
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+  color: #333333 !important;
+  padding: 12px 20px !important;
+  display: inline-block !important;
+}
+
+/* 4. Стилизация ПОДПУНКТОВ (суб-меню) */
+.is-menu-open
+  .wp-block-navigation__submenu-container
+  .wp-block-navigation-item__content {
+  font-size: 1.1rem !important;
+  font-weight: 400 !important;
+  color: #666666 !important;
+  padding: 8px 20px !important;
+}
+
+/* 5. Эффект при нажатии на мобильном */
+.is-menu-open .wp-block-navigation-item__content:active {
+  background-color: rgba(166, 77, 77, 0.05) !important;
+  color: #a64d4d !important;
+}
+
+/* 6. Кнопка "Крестик" (закрыть) */
+.wp-block-navigation__responsive-container-close {
+  position: absolute !important;
+  top: 20px !important;
+  right: 20px !important;
+  z-index: 10 !important;
+  color: #a64d4d !important;
+}
+
+.wp-block-navigation__responsive-container-close svg {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.vlna-header-logo img {
+  max-width: 48px !important;
+  height: auto !important;
+}
+
+/* 1. РОДИТЕЛЬСКИЙ КОНТЕИНЕР (Меню) */
+.vlna-main-nav {
+  /* Отключаем растягивание самого контейнера */
+  flex: 0 1 auto !important;
+  display: flex !important;
+  margin-left: auto !important; /* Это прижмет всё меню вправо к иконкам */
+  margin-right: 35px !important;
+}
+
+/* 2. ВНУТРЕННИЙ КОНТЕИНЕР (где лежат UL) */
+.vlna-main-nav .wp-block-navigation__responsive-container-content {
+  display: flex !important;
+  /* Важно: не даем спискам разлетаться */
+  justify-content: flex-start !important;
+  /* Устанавливаем четкий фиксированный зазор между двумя списками */
+  gap: 25px !important;
+  width: auto !important;
+}
+
+/* 3. САМИ СПИСКИ UL */
+.vlna-main-nav ul.wp-block-navigation__container {
+  /* Схлопываем ширину списков до размера их текста */
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  padding-inline-start: 0 !important;
+  display: flex !important;
+  gap: 25px !important; /* Зазор между кнопками внутри списка */
+}
+
+/* (removed small duplicate mobile query — replaced by unified block below) */
+
+/* 3. ИКОНКИ */
+.vlna-header-icons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  flex-shrink: 0 !important;
+}
+
+/* 4. ЭФФЕКТЫ (Hover) */
+.vlna-main-nav .wp-block-navigation-item__content,
+.vlna-header-icons a,
+.vlna-header-icons button {
+  transition: all 0.3s ease !important;
+}
+
+.vlna-main-nav .wp-block-navigation-item__content:hover,
+.vlna-header-icons a:hover,
+.vlna-header-icons button:hover {
+  color: #a64d4d !important;
+}
+
+@media (max-width: 781px) {
+  /* 1. ПРИНУДИТЕЛЬНАЯ СТРОКА ДЛЯ ВСЕЙ ШАПКИ */
+  .vlna-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important; /* Запрещаем перенос на вторую строку */
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 10px !important;
+    height: 80px !important; /* Фиксируем высоту, чтобы ничего не прыгало */
+  }
+
+  /* 2. ЛОГОТИП — компактный вид */
+  .vlna-header-logo {
+    flex: 0 0 auto !important;
+    gap: 5px !important;
+  }
+
+  .vlna-header-logo img {
+    max-width: 35px !important; /* Уменьшаем для мобильных */
+  }
+
+  .vlna-header-logo .wp-block-site-title {
+    font-size: 0.9rem !important;
+    white-space: nowrap; /* Чтобы название не разбивалось на две строки */
+  }
+
+  /* 3. БУРГЕР — ровно по центру */
+  .vlna-main-nav {
+    flex: 1 1 auto !important; /* Занимает всё свободное место в центре */
+    margin: 0 !important;
+    justify-content: center !important;
+  }
+
+  .wp-block-navigation__responsive-container-open {
+    margin: 0 auto !important;
+    padding: 5px !important;
+  }
+
+  /* 4. ИКОНКИ — всегда в одну линию справа */
+  .vlna-header-icons {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important; /* Запрещаем им вставать в столбик */
+    gap: 15px !important;
+    align-items: center !important;
+  }
+
+  .vlna-header-icons svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  /* КОРРЕКЦИЯ ВЕРХНЕЙ ЧАСТИ МОБИЛЬНОГО МЕНЮ */
+  /* Основной контейнер оверлея */
+  .wp-block-navigation__responsive-container.is-menu-open {
+    padding: 0 !important; /* Убираем все системные паддинги */
+    display: block !important; /* Меняем flex на block, чтобы контент шел сверху вниз */
+    overflow-y: auto !important; /* Разрешаем скролл, если меню длинное */
+    background-color: #ffffff !important;
+  }
+
+  /* Внутренний контейнер с контентом */
+  .is-menu-open .wp-block-navigation__responsive-container-content {
+    padding-top: 80px !important; /* Создаем фиксированное место под "крестик" */
+    padding-bottom: 40px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important; /* Центрируем текст по горизонтали */
+    justify-content: flex-start !important; /* Всегда начинаем сверху */
+    min-height: 100% !important;
+  }
+
+  /* Фиксируем кнопку закрытия, чтобы она не уплывала при скролле */
+  .wp-block-navigation__responsive-container-close {
+    position: fixed !important;
+    top: 15px !important;
+    right: 15px !important;
+    z-index: 1000001 !important;
+  }
+}
+/* ФИКС ДЛЯ МОБИЛЬНЫХ ИКОНОК (Аккаунт + Корзина) */
+@media (max-width: 781px) {
+  /* 1. Запрещаем контейнеру иконок растягиваться на весь экран */
+  .wp-block-uagb-container.vlna-header-icons.uagb-block-3a73030f {
+    width: auto !important;
+    max-width: none !important;
+    flex-basis: auto !important;
+    flex-wrap: nowrap !important; /* Гарантируем одну линию */
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+  }
+
+  /* 2. Нейтрализуем принудительные 100% ширины от Spectra для внутренних блоков */
+  .vlna-header-icons > .wp-block-woocommerce-customer-account,
+  .vlna-header-icons > .wp-block-woocommerce-mini-cart {
+    width: auto !important;
+    min-width: unset !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* 3. Убираем лишние отступы у самой корзины */
+  .wc-block-mini-cart__button {
+    padding: 5px !important;
+    margin: 0 !important;
+  }
+
+  /* 4. Выравнивание всей шапки для исключения сдвигов */
+  .vlna-header {
+    column-gap: 10px !important;
+  }
+}
+
+/* СКРЫВАЕМ ИКОНКИ ПРИ ОТКРЫТОМ МЕНЮ */
+
+/* Если внутри хедера есть открытое меню, скрываем блок иконок */
+.vlna-header:has(.is-menu-open) .vlna-header-icons {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Фикс для старых браузеров (если :has не поддерживается) */
+.admin-bar .is-menu-open ~ .vlna-header-icons,
+.is-menu-open ~ .vlna-header-icons {
+  display: none !important;
+}
+
+/* Убедимся, что само открытое меню перекрывает всё (согласовано с новым overlay) */
+.wp-block-navigation__responsive-container.is-menu-open {
+  background-color: #ffffff !important;
+  z-index: 100000 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+/* 1. ПРИНУДИТЕЛЬНО ПРЯЧЕМ ИКОНКИ, КОГДА МЕНЮ ОТКРЫТО */
+
+/* Используем класс body, который WP обычно добавляет при открытии меню */
+body.has-modal-open .vlna-header-icons,
+/* Или через проверку наличия открытого контейнера внутри шапки */
+.vlna-header:has(.is-menu-open) .vlna-header-icons {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 3. ЕСЛИ ИКОНКИ ВСЕ ЕЩЕ ВИДНЫ (специфика Spectra) */
+/* Скрываем конкретный ID блока, если общий класс не справляется */
+.uagb-block-3a73030f.vlna-header-icons {
+  transition: opacity 0.3s ease;
+}
+
+.is-menu-open ~ .vlna-header-icons,
+.is-menu-open + .vlna-header-icons {
+  display: none !important;
+}
+
+/* Радикальный метод: полное скрытие блока иконок Spectra при открытом модальном окне меню */
+/* Радикальный метод: полное скрытие блока иконок Spectra при открытом модальном окне меню */
+body.has-modal-open .vlna-header-icons.uagb-block-3a73030f {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* На всякий случай для инспектора: если класс вешается на html */
+html.has-modal-open .vlna-header-icons.uagb-block-3a73030f {
+  display: none !important;
+}
+
+/* Делаем кнопку закрытия (крестик) более заметной */
+.wp-block-navigation__responsive-container-close {
+  background: #fff !important;
+  border-radius: 50% !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+  padding: 10px !important;
+}
+
+/* Стилизация заголовков и текста (глобально для открытого меню) */
+.is-menu-open .wp-block-navigation-item__content {
+  text-align: center !important;
+  font-family: inherit !important;
+}
+
+.is-menu-open .has-child > .wp-block-navigation-item__content {
+  margin-top: 15px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  border-bottom: 2px solid #a64d4d !important; /* Линия под заголовком */
+  padding-bottom: 3px !important;
+}
+
+/* УНИФИКАЦИЯ МОБИЛЬНОГО МЕНЮ (ОТ 0 ДО 781px) */
+
+@media (max-width: 781px) {
+  /* 1. Заставляем контейнер всегда быть вертикальным стеком */
+  .wp-block-navigation__responsive-container-content,
+  .wp-block-navigation__container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  /* 2. Убираем горизонтальные отступы у пунктов, которые видны на скрине 1a13c6 */
+  .wp-block-navigation-item {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  /* 3. Фикс дублирования или странного отображения */
+  /* Скрываем десктопные элементы, если они прорываются в мобильный оверлей */
+  .is-menu-open .wp-block-navigation__container:not(.is-responsive-e) {
+    display: none !important;
+  }
+}
+
+/* Специальный фикс для зоны 600px - 781px */
+@media (min-width: 600px) and (max-width: 781px) {
+  .wp-block-navigation__responsive-container:not(.is-menu-open) {
+    display: none !important; /* Не даем десктопному меню появиться раньше времени */
+  }
+
+  .wp-block-navigation__responsive-container-open {
+    display: flex !important; /* Показываем бургер в этом диапазоне */
+  }
+}
+
+/* ОПТИМИЗАЦИЯ ДЛЯ ПЛАНШЕТОВ (782px - 910px) */
+@media (min-width: 782px) and (max-width: 910px) {
+  /* 1. Уменьшаем общий паддинг шапки */
+  .vlna-header {
+    padding-left: 2% !important;
+    padding-right: 2% !important;
+  }
+
+  /* 2. Делаем логотип еще компактнее */
+  .vlna-header-logo img {
+    max-width: 35px !important;
+  }
+
+  .vlna-header-logo .wp-block-site-title a {
+    font-size: 1rem !important;
+  }
+
+  /* 3. Сжимаем меню: уменьшаем шрифты и зазоры */
+  .vlna-main-nav {
+    margin-right: 15px !important; /* Уменьшаем зазор до иконок */
+  }
+
+  .vlna-main-nav ul.wp-block-navigation__container {
+    gap: 12px !important; /* Было 20px-25px, делаем плотнее */
+  }
+
+  .vlna-main-nav .wp-block-navigation-item__content {
+    font-size: 13px !important; /* Чуть меньше шрифт */
+    padding: 5px 8px !important; /* Меньше кликабельная зона */
+  }
+
+  /* 4. Иконки корзины/аккаунта */
+  .vlna-header-icons {
+    gap: 12px !important;
+  }
+}

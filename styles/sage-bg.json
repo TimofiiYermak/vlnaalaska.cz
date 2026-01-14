@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "title": "Sage — Background Layers",
+  "version": 2,
+  "settings": {
+    "custom": {
+      "bgLayerLight": "rgba(248,249,241,0.6)",
+      "bgLayerDark": "rgba(15,17,18,0.6)",
+      "cardBg": "#FFFFFF",
+      "cardGlass": "rgba(255,255,255,0.6)"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--background)"
+    },
+    "blocks": {
+      "core/group": {
+        "spacing": { "blockGap": "var(--wp--preset--spacing--medium)" },
+        "background": {
+          "color": "var(--wp--custom--bgLayerLight)"
+        }
+      }
+    }
+  }
+}

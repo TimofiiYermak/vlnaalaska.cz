@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "title": "Sage — Buttons",
+  "version": 2,
+  "settings": {
+    "custom": {
+      "buttonRadius": "12px",
+      "buttonPaddingY": "8px",
+      "buttonPaddingX": "18px"
+    }
+  },
+  "styles": {
+    "elements": {
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--primary)",
+          "text": "#FFFFFF"
+        },
+        "border": { "radius": "var(--wp--custom--buttonRadius)" },
+        "spacing": {
+          "padding": {
+            "top": "var(--wp--custom--buttonPaddingY)",
+            "bottom": "var(--wp--custom--buttonPaddingY)",
+            "left": "var(--wp--custom--buttonPaddingX)",
+            "right": "var(--wp--custom--buttonPaddingX)"
+          }
+        },
+        ":hover": {
+          "color": { "background": "var(--wp--preset--color--hover)", "text": "#FFFFFF" }
+        }
+      },
+      "link": {
+        ":hover": { "color": { "text": "var(--wp--preset--color--hover)" } }
+      }
+    }
+  }
+}

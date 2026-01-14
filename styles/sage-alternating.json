@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "title": "Sage — Alternating Blocks",
+  "version": 2,
+  "settings": {
+    "custom": {
+      "alternateBg": "#FBFAF8",
+      "alternateBgAlt": "#F8F6F3",
+      "blockSeparator": "1px solid var(--wp--preset--color--outline)"
+    }
+  },
+  "styles": {
+    "blocks": {
+      "core/group": {
+        "spacing": { "blockGap": "var(--wp--preset--spacing--medium)" }
+      },
+      "core/columns": {
+        "spacing": { "blockGap": "var(--wp--preset--spacing--small)" }
+      }
+    }
+  },
+  "usage": "Use --wp--custom--alternateBg and --wp--custom--alternateBgAlt for alternating group backgrounds when blocks follow each other. Add border-top using --wp--custom--blockSeparator for separation."
+}

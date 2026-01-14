@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "title": "Pastel",
+  "version": 2,
+  "settings": {
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "name": "Pastel Green", "color": "#A8E6CF", "slug": "primary" },
+        { "name": "Pastel Purple", "color": "#D6C4F0", "slug": "secondary" },
+        { "name": "Pastel Blue", "color": "#BFD7FF", "slug": "accent" },
+        {
+          "name": "Pastel Beige",
+          "color": "#F5E6C8",
+          "slug": "secondary-accent"
+        },
+        { "name": "Accent Text", "color": "#1D243C", "slug": "accent-text" },
+        {
+          "name": "Secondary Accent Text",
+          "color": "#3F4C7C",
+          "slug": "secondary-accent-text"
+        },
+        { "name": "Hover", "color": "#8FD1B6", "slug": "hover" },
+        { "name": "Heading", "color": "#1D243C", "slug": "heading" },
+        { "name": "Highlight", "color": "#9CA3AF", "slug": "highlight" },
+        { "name": "Body", "color": "#3F4C7C", "slug": "body" },
+        { "name": "Surface", "color": "#FFFFFF", "slug": "surface" },
+        { "name": "Background", "color": "#FBFAF8", "slug": "background" },
+        { "name": "Light", "color": "#FFFDFB", "slug": "light" },
+        { "name": "Outline", "color": "#E9E6E1", "slug": "outline" },
+        { "name": "Neutral", "color": "#CFCFCF", "slug": "neutral" },
+        { "name": "Foreground", "color": "#111827", "slug": "foreground" },
+        {
+          "name": "Transparent",
+          "color": "transparent",
+          "slug": "transparent"
+        },
+        {
+          "name": "Current Color",
+          "color": "currentColor",
+          "slug": "currentColor"
+        },
+        { "name": "Inherit", "color": "inherit", "slug": "inherit" }
+      ],
+      "gradients": [
+        {
+          "name": "Pastel Flow",
+          "slug": "pastel-flow",
+          "gradient": "linear-gradient(90deg, #A8E6CF 0%, #D6C4F0 50%, #BFD7FF 100%)"
+        }
+      ],
+      "duotone": [
+        {
+          "name": "Pastel Primary",
+          "slug": "primary",
+          "colors": ["#A8E6CF", "#A8E6CF"]
+        },
+        {
+          "name": "Pastel Secondary",
+          "slug": "secondary",
+          "colors": ["#D6C4F0", "#D6C4F0"]
+        },
+        { "name": "Light", "slug": "light", "colors": ["#FFFFFF", "#FFFFFF"] }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--background)",
+      "text": "var(--wp--preset--color--body)"
+    }
+  }
+}
