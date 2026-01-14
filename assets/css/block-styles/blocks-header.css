@@ -395,3 +395,27 @@ html.has-modal-open .vlna-header-icons.uagb-block-3a73030f {
     gap: 12px !important;
   }
 }
+
+/* ПРОДЛЕВАЕМ БУРГЕР ДО 968px */
+@media (max-width: 968px) {
+  /* Скрываем текстовое меню */
+  .wp-block-navigation__responsive-container:not(.is-menu-open) {
+    display: none !important;
+  }
+
+  /* Показываем кнопку бургера */
+  .wp-block-navigation__responsive-container-open {
+    display: flex !important;
+  }
+
+  /* Повторяем мобильную логику центровки шапки */
+  .vlna-header {
+    justify-content: space-between !important;
+  }
+
+  .vlna-main-nav {
+    margin: 0 !important;
+    flex: 1 !important;
+    justify-content: center !important;
+  }
+}
