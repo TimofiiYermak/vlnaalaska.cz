@@ -648,6 +648,9 @@
     "useRootPaddingAwareAlignments": true
   },
   "styles": {
+    "root": {
+      "css": ":root {\n        --vlna--close-size: 50px;\n        --vlna--close-icon-size: 32px;\n        --vlna--close-icon-size-mobile: 30px;\n        --vlna--gap-small: var(--wp--preset--spacing--x-small, 24px);\n        --vlna--container-inline-padding: 4%;\n        --vlna--container-vertical-padding: 10px;\n      }"
+    },
     "blocks": {
       "core/archives": {
         "elements": {

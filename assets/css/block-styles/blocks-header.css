@@ -1,62 +1,62 @@
 .vlna-top-bar {
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    flex-wrap: nowrap !important;
-    padding: 8px 4% !important;
-    background-color: var(--wp--preset--color--top-bar) !important;
-    width: 100% !important;
-    min-height: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  padding: 8px var(--vlna--container-inline-padding) !important;
+  background-color: var(--wp--preset--color--top-bar) !important;
+  width: 100% !important;
+  min-height: auto !important;
 }
 
 /* Состояние для Mobile First */
 @media (max-width: 767px) {
-    .vlna-top-bar {
-        display: none !important;
-    }
+  .vlna-top-bar {
+    display: none !important;
+  }
 }
 .vlna-top-bar .uagb-icon-list__wrap {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-    margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  margin: 0 !important;
 }
 
 .vlna-top-bar .uagb-icon-list__label {
-    font-size: 0.75rem !important;
-    line-height: 1 !important;
-    color: #FDF9F3 !important;
-    font-family: 'Nunito Sans', sans-serif !important;
-    white-space: nowrap !important;
+  font-size: 0.75rem !important;
+  line-height: 1 !important;
+  color: var(--wp--preset--color--base) !important;
+  font-family: "Nunito Sans", sans-serif !important;
+  white-space: nowrap !important;
 }
 .vlna-top-bar .uagb-block-d897646b {
-    flex: 1 1 auto !important;
-    display: flex !important;
-    justify-content: flex-end !important;
-    margin: 0 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin: 0 !important;
 }
 
 .vlna-top-bar .uagb-buttons__wrap {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    justify-content: flex-end !important;
-    gap: 25px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-end !important;
+  gap: var(--vlna--gap-small) !important;
 }
 
 .vlna-top-bar .uagb-button__link {
-    font-size: 0.75rem !important;
-    color: #FDF9F3 !important;
-    text-decoration: none !important;
-    text-transform: none !important;
-    font-family: 'Nunito Sans', sans-serif !important;
+  font-size: 0.75rem !important;
+  color: #fdf9f3 !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  font-family: "Nunito Sans", sans-serif !important;
 }
 
 .vlna-top-bar .uagb-buttons-repeater {
-    padding: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 /* ==========================================================================
    1. ГЛОБАЛЬНЫЕ СТИЛИ (ДЕКСТОП И ОБЩЕЕ)
@@ -90,7 +90,7 @@
 .vlna-main-nav .wp-block-navigation-item__content:hover,
 .vlna-header-icons a:hover,
 .vlna-header-icons button:hover {
-  color: #a64d4d !important;
+  color: #b58172 !important;
 }
 
 /* Десктопная навигация (от 969px) */
@@ -104,7 +104,7 @@
 
   .vlna-main-nav ul.wp-block-navigation__container {
     display: flex !important;
-    gap: 25px !important;
+    gap: var(--vlna--gap-small) !important;
     margin: 0 !important;
     padding: 0 !important;
     list-style: none !important;
@@ -125,8 +125,8 @@
     /* Устанавливаем 4% слева и справа для синхронизации с Top Bar */
     padding-top: 10px !important;
     padding-bottom: 10px !important;
-    padding-left: 4% !important;
-    padding-right: 4% !important;
+    padding-left: var(--vlna--container-inline-padding) !important;
+    padding-right: var(--vlna--container-inline-padding) !important;
 
     height: 80px !important;
   }
@@ -183,7 +183,9 @@
 /* Общий контейнер содержимого (и для десктопа, и для мобильного) */
 .wp-block-navigation__responsive-container-content {
   display: flex !important;
-  gap: 25px !important; /* Тот самый GAP, который вы просили */
+  gap: var(
+    --vlna--gap-small
+  ) !important; /* Тот самый GAP, который вы просили */
 }
 
 .wp-block-navigation__responsive-container.is-menu-open {
@@ -194,7 +196,7 @@
   left: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
-  background-color: #ffffff !important;
+  background-color: var(--wp--preset--color--white) !important;
   z-index: 100000 !important;
   padding: 0 !important;
 }
@@ -236,7 +238,7 @@
 .is-menu-open .wp-block-navigation-item__content {
   font-size: 1.3rem !important;
   font-weight: 600 !important;
-  color: #333 !important;
+  color: #433e3a !important;
   padding: 12px 0 !important;
   text-align: left !important;
   display: block !important;
@@ -245,9 +247,9 @@
 
 /* Заголовки (Příze и т.д.) */
 .is-menu-open .has-child > .wp-block-navigation-item__content {
-  color: #a64d4d !important;
+  color: #b58172 !important;
   text-transform: uppercase !important;
-  border-bottom: 2px solid #a64d4d !important;
+  border-bottom: 2px solid #b58172 !important;
   margin-top: 20px !important;
   display: inline-block !important;
   width: auto !important;
@@ -282,7 +284,7 @@
   z-index: 999999 !important;
 
   /* Внешний вид */
-  background: #ffffff !important;
+  background: var(--wp--preset--color--white) !important;
   border-radius: 50% !important;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
   width: 50px !important;
