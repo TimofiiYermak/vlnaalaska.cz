@@ -4,7 +4,7 @@
   justify-content: space-between !important;
   align-items: center !important;
   flex-wrap: nowrap !important;
-  padding: 8px var(--vlna--container-inline-padding) !important;
+  padding: 8px 4% !important;
   background-color: var(--wp--preset--color--top-bar) !important;
   width: 100% !important;
   min-height: auto !important;
@@ -125,8 +125,8 @@
     /* Устанавливаем 4% слева и справа для синхронизации с Top Bar */
     padding-top: 10px !important;
     padding-bottom: 10px !important;
-    padding-left: var(--vlna--container-inline-padding) !important;
-    padding-right: var(--vlna--container-inline-padding) !important;
+    padding-left: 4% !important;
+    padding-right: 4% !important;
 
     height: 80px !important;
   }
