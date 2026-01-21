@@ -73,13 +73,6 @@
   height: auto !important;
 }
 
-.vlna-header-icons {
-  display: flex !important;
-  align-items: center !important;
-  gap: 20px !important;
-  flex-shrink: 0 !important;
-}
-
 /* Эффекты наведения */
 .vlna-main-nav .wp-block-navigation-item__content,
 .vlna-header-icons a,
@@ -109,6 +102,14 @@
     padding: 0 !important;
     list-style: none !important;
   }
+}
+
+/* Позиционирование иконок хедера (размещено после навигации) */
+.vlna-header-icons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  flex-shrink: 0 !important;
 }
 
 /* ==========================================================================
