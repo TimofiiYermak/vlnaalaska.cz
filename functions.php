@@ -139,9 +139,19 @@ function vlna_a_laska_get_assets(): array
 		'blocks' => [
 			['handle' => 'vlna-a-laska-blocks-style', 'file' => '/assets/css/blocks.css', 'deps' => [], 'load' => 'normal'],
 			['handle' => 'vlna-a-laska-header-blocks', 'file' => '/assets/css/block-styles/blocks-header.css', 'deps' => ['vlna-a-laska-blocks-style'], 'load' => 'normal'],
+			['handle' => 'vlna-a-laska-paragraf-blocks', 'file' => '/assets/css/block-styles/blocks-paragraf.css', 'deps' => ['vlna-a-laska-blocks-style'], 'load' => 'normal'],
+			['handle' => 'vlna-a-laska-footer-blocks', 'file' => '/assets/css/block-styles/blocks-footer.css', 'deps' => ['vlna-a-laska-blocks-style'], 'load' => 'normal'],
 			['handle' => 'uagb-buttons', 'file' => '/assets/css/block-styles/uagb-buttons.css', 'deps' => [], 'load' => 'normal'],
 			['handle' => 'uagb-container', 'file' => '/assets/css/block-styles/uagb-container.css', 'deps' => [], 'load' => 'normal'],
 			['handle' => 'uagb-icon-list', 'file' => '/assets/css/block-styles/uagb-icon-list.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'uagb-advanced-heading', 'file' => '/assets/css/block-styles/uagb-advanced-heading.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'sidebar-general', 'file' => '/assets/css/block-styles/sidebar-general.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'sidebar-typography', 'file' => '/assets/css/block-styles/sidebar-typography.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'sidebar-nav-links', 'file' => '/assets/css/block-styles/sidebar-nav-links.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'sidebar-search', 'file' => '/assets/css/block-styles/sidebar-search.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'sidebar-products', 'file' => '/assets/css/block-styles/sidebar-products.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'woocommerce-product-collection', 'file' => '/assets/css/block-styles/woocommerce-product-collection.css', 'deps' => [], 'load' => 'normal'],
+			['handle' => 'home-sections', 'file' => '/assets/css/block-styles/home-sections.css', 'deps' => [], 'load' => 'normal'],
 		],
 	];
 
@@ -335,6 +345,9 @@ function vlna_a_laska_init(): void
 	vlna_a_laska_woocommerce_email();
 }
 add_action('init', 'vlna_a_laska_init');
+
+/**
+
 
 /**
  * Disable default core block patterns — optional preference for this theme.
