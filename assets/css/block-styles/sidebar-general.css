@@ -1,0 +1,21 @@
+/* Универсальный разделитель для внутренних блоков (в сайдбаре и контенте) */
+.vlna-sidebar-section,
+.vlna-inner-section {
+  border-bottom: 1px solid #efe4da !important; /* Светлая линия */
+  padding-bottom: 25px !important;
+  margin-bottom: 25px !important;
+}
+
+/* Убираем линию у последнего элемента в любом контейнере */
+.vlna-sidebar-section:last-child,
+.vlna-inner-section:last-child {
+  border-bottom: none !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Сброс внутренних отступов Spectra для этих секций */
+.vlna-sidebar-section > .uagb-container-inner-blocks-wrap,
+.vlna-inner-section > .uagb-container-inner-blocks-wrap {
+  padding: 0 !important;
+}

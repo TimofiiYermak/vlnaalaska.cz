@@ -1,0 +1,327 @@
+.vlna-top-bar {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  padding: 8px 4% !important;
+  background-color: var(--wp--preset--color--top-bar) !important;
+  width: 100% !important;
+  min-height: auto !important;
+}
+
+/* Состояние для Mobile First */
+@media (max-width: 767px) {
+  .vlna-top-bar {
+    display: none !important;
+  }
+}
+.vlna-top-bar .uagb-icon-list__wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+
+.vlna-top-bar .uagb-icon-list__label {
+  font-size: 0.75rem !important;
+  line-height: 1 !important;
+  color: var(--wp--preset--color--base) !important;
+  font-family: "Nunito Sans", sans-serif !important;
+  white-space: nowrap !important;
+}
+.vlna-top-bar .uagb-block-d897646b {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin: 0 !important;
+}
+
+.vlna-top-bar .uagb-buttons__wrap {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-end !important;
+  gap: var(--vlna--gap-small) !important;
+}
+
+.vlna-top-bar .uagb-button__link {
+  font-size: 0.75rem !important;
+  color: #fdf9f3 !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  font-family: "Nunito Sans", sans-serif !important;
+}
+
+.vlna-top-bar .uagb-buttons-repeater {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* ==========================================================================
+   1. ГЛОБАЛЬНЫЕ СТИЛИ (ДЕКСТОП И ОБЩЕЕ)
+   ========================================================================== */
+.vlna-header-logo {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+.vlna-header-logo img {
+  max-width: 48px !important;
+  height: auto !important;
+}
+
+.vlna-header-icons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Эффекты наведения */
+.vlna-main-nav .wp-block-navigation-item__content,
+.vlna-header-icons a,
+.vlna-header-icons button {
+  transition: all 0.3s ease !important;
+}
+
+.vlna-main-nav .wp-block-navigation-item__content:hover,
+.vlna-header-icons a:hover,
+.vlna-header-icons button:hover {
+  color: #b58172 !important;
+}
+
+/* Десктопная навигация (от 969px) */
+@media (min-width: 969px) {
+  .vlna-main-nav {
+    flex: 0 1 auto !important;
+    display: flex !important;
+    margin-left: auto !important;
+    margin-right: 35px !important;
+  }
+
+  .vlna-main-nav ul.wp-block-navigation__container {
+    display: flex !important;
+    gap: var(--vlna--gap-small) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+}
+
+/* ==========================================================================
+   2. МОБИЛЬНАЯ И ПЛАНШЕТНАЯ ШАПКА (ДО 968px)
+   ========================================================================== */
+@media (max-width: 968px) {
+  .vlna-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+
+    /* Устанавливаем 4% слева и справа для синхронизации с Top Bar */
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    padding-left: 4% !important;
+    padding-right: 4% !important;
+
+    height: 80px !important;
+  }
+
+  .vlna-header-logo img {
+    max-width: 35px !important;
+  }
+
+  /* Показываем бургер и центрируем его */
+  .wp-block-navigation__responsive-container-open {
+    display: flex !important;
+    margin: 0 auto !important;
+  }
+
+  .vlna-main-nav {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+
+  .wp-block-navigation__responsive-container:not(.is-menu-open) {
+    display: none !important;
+  }
+
+  .vlna-header-icons {
+    gap: 12px !important;
+  }
+
+  .vlna-header-logo {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+  }
+
+  .vlna-header-icons,
+  .uagb-block-3a73030f.vlna-header-icons {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: auto !important;
+  }
+
+  .vlna-header-icons > * {
+    width: auto !important;
+  }
+}
+
+/* ==========================================================================
+   3. СТИЛИ КОНТЕЙНЕРА НАВИГАЦИИ (ОБЩИЕ И ОВЕРЛЕЙ)
+   ========================================================================== */
+
+/* Общий контейнер содержимого (и для десктопа, и для мобильного) */
+.wp-block-navigation__responsive-container-content {
+  display: flex !important;
+  gap: var(
+    --vlna--gap-small
+  ) !important; /* Тот самый GAP, который вы просили */
+}
+
+.wp-block-navigation__responsive-container.is-menu-open {
+  overflow-y: auto !important;
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: var(--wp--preset--color--white) !important;
+  z-index: 100000 !important;
+  padding: 0 !important;
+}
+
+/* Контент внутри оверлея - специфические мобильные настройки */
+.is-menu-open .wp-block-navigation__responsive-container-content {
+  /* Убираем верхний паддинг, чтобы кнопка могла прилипнуть к самому верху */
+  padding-top: 0 !important;
+  padding-right: 30px !important;
+  padding-bottom: 40px !important;
+  padding-left: 30px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  text-align: left !important;
+  /* Убираем возможные трансформации, которые ломают fixed/sticky позицию */
+  transform: none !important;
+  perspective: none !important;
+}
+
+.is-menu-open .wp-block-navigation__container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  padding-inline-start: 0 !important;
+}
+
+/* Типографика оверлея */
+.is-menu-open .wp-block-navigation-item {
+  width: 100% !important;
+  text-align: left !important;
+}
+
+.is-menu-open .wp-block-navigation-item__content {
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+  color: #433e3a !important;
+  padding: 12px 0 !important;
+  text-align: left !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Заголовки (Příze и т.д.) */
+.is-menu-open .has-child > .wp-block-navigation-item__content {
+  color: #b58172 !important;
+  text-transform: uppercase !important;
+  border-bottom: 2px solid #b58172 !important;
+  margin-top: 20px !important;
+  display: inline-block !important;
+  width: auto !important;
+}
+
+/* Подпункты */
+.is-menu-open
+  .wp-block-navigation__submenu-container
+  .wp-block-navigation-item__content {
+  font-size: 1.1rem !important;
+  font-weight: 400 !important;
+  color: #666 !important;
+  padding-left: 0 !important;
+}
+
+/* Кнопка закрытия */
+.wp-block-navigation__responsive-container-close {
+  display: none !important;
+}
+
+.is-menu-open .wp-block-navigation__responsive-container-close {
+  /* Показываем и фиксируем крестик в мобильном меню */
+  display: flex !important;
+  /* МЕНЯЕМ НА STICKY */
+  position: sticky !important;
+  top: 20px !important; /* Дистанция от верхнего края при прилипании */
+  left: calc(
+    100% - 70px
+  ) !important; /* Прижимаем вправо с учетом размера кнопки */
+
+  /* Выталкиваем её на самый верхний слой */
+  z-index: 999999 !important;
+
+  /* Внешний вид */
+  background: var(--wp--preset--color--white) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+  width: 50px !important;
+  height: 50px !important;
+
+  /* Центрирование иконки */
+  align-items: center !important;
+  justify-content: center !important;
+
+  /* Важно: убираем флоаты и лишние маржины */
+  margin-top: 0 !important;
+  margin-right: 20px !important;
+  float: none !important;
+}
+
+/* Корректируем контейнер, чтобы sticky работало */
+.wp-block-navigation__responsive-container.is-menu-open {
+  overflow-y: auto !important;
+  display: block !important;
+}
+
+.is-menu-open .wp-block-navigation__responsive-container-content {
+  /* Убираем верхний паддинг, чтобы кнопка могла прилипнуть к самому верху */
+  padding-top: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* ==========================================================================
+   4. СКРЫТИЕ ЭЛЕМЕНТОВ (КОГДА МЕНЮ ОТКРЫТО)
+   ========================================================================== */
+body.has-modal-open .vlna-header-icons,
+.vlna-header:has(.is-menu-open) .vlna-header-icons {
+  display: none !important;
+}
+
+/* Дополнительный фикс для Spectra */
+body.has-modal-open .uagb-block-3a73030f {
+  display: none !important;
+}

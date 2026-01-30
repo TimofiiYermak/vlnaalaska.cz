@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-01-30T00:00:00+02:00",
+  "summary": {
+    "uniqueUsedVariablesCount": 13,
+    "uniqueDeclaredVariablesCount": 5
+  },
+  "usedVariables": [
+    {
+      "name": "--wp--style--global--content-size",
+      "files": ["assets/css/block-styles/uagb-container.css"],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "settings.layout.contentSize"
+    },
+    {
+      "name": "--wp--preset--color--contrast",
+      "files": [
+        "assets/css/block-styles/uagb-advanced-heading.css",
+        "assets/css/block-styles/blocks-paragraf.css",
+        "assets/css/block-styles/blocks-footer.css"
+      ],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "settings.color.palette (slug: contrast)"
+    },
+    {
+      "name": "--wp--preset--spacing--xx-small",
+      "files": ["assets/css/block-styles/blocks-header.css"],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "settings.spacing.spacingSizes (slug: xx-small)"
+    },
+    {
+      "name": "--wp--style--root--padding-right",
+      "files": ["assets/css/block-styles/blocks-header.css"],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "styles.spacing.padding.right (theme.json styles.padding.right = \"3vw\")"
+    },
+    {
+      "name": "--wp--preset--color--top-bar",
+      "files": [
+        "assets/css/block-styles/blocks-header.css",
+        "assets/css/block-styles/bk/blocks-header.css"
+      ],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "settings.color.palette (slug: top-bar)"
+    },
+    {
+      "name": "--wp--preset--color--base",
+      "files": [
+        "assets/css/block-styles/blocks-header.css",
+        "assets/css/block-styles/blocks-footer.css",
+        "assets/css/block-styles/bk/blocks-header.css"
+      ],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "settings.color.palette (slug: base)"
+    },
+    {
+      "name": "--wp--style--block-gap",
+      "files": [
+        "assets/css/block-styles/blocks-header.css",
+        "assets/css/block-styles/bk/blocks-header.css"
+      ],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "styles.spacing.blockGap"
+    },
+    {
+      "name": "--wp--preset--color--white",
+      "files": [
+        "assets/css/block-styles/blocks-header.css",
+        "assets/css/block-styles/bk/blocks-header.css"
+      ],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "settings.color.palette (slug: white)"
+    },
+    {
+      "name": "--wp--preset--color--secondary",
+      "files": ["assets/css/block-styles/blocks-footer.css"],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "settings.color.palette (slug: secondary)"
+    },
+    {
+      "name": "--vlna--gap-small",
+      "files": ["assets/css/block-styles/bk/blocks-header.css"],
+      "themeJsonMatch": true,
+      "themeJsonLocationHint": "styles.root.css (custom vlna variable present)"
+    },
+    {
+      "name": "--srfm-color-scheme-primary",
+      "files": ["assets/css/block-styles/sure-forms.css"],
+      "themeJsonMatch": false,
+      "themeJsonLocationHint": null
+    },
+    {
+      "name": "--srfm-btn-color-hover",
+      "files": ["assets/css/block-styles/sure-forms.css"],
+      "themeJsonMatch": false,
+      "themeJsonLocationHint": null
+    },
+    {
+      "name": "--srfm-color-scheme-text-on-primary",
+      "files": ["assets/css/block-styles/sure-forms.css"],
+      "themeJsonMatch": false,
+      "themeJsonLocationHint": null
+    }
+  ],
+  "declaredVariables": [
+    {
+      "name": "--srfm-color-scheme-primary",
+      "files": ["assets/css/block-styles/sure-forms.css"],
+      "valueExamples": ["#111c44"]
+    },
+    {
+      "name": "--srfm-btn-color-hover",
+      "files": ["assets/css/block-styles/sure-forms.css"],
+      "valueExamples": ["#1d2d63"]
+    },
+    {
+      "name": "--srfm-color-scheme-text-on-primary",
+      "files": ["assets/css/block-styles/sure-forms.css"],
+      "valueExamples": ["#ffffff"]
+    },
+    {
+      "name": "--srfm-label-font-size",
+      "files": ["assets/css/block-styles/sure-forms.css"],
+      "valueExamples": ["16px"]
+    },
+    {
+      "name": "--srfm-input-field-font-size",
+      "files": ["assets/css/block-styles/sure-forms.css"],
+      "valueExamples": ["16px"]
+    }
+  ],
+  "notes": "Переменные с префиксом --srfm-* не найдены в theme.json. Рекомендуется централизовать их в settings.custom если их нужно переиспользовать или сохранить локально, если они специфичны для плагина."
+}

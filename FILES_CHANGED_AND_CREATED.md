@@ -33,6 +33,8 @@ WordPress требование: 6.9+
 - **Ключевые функции**: 11
 - **Новые функции**: 0 (только обновлены существующие)
 
+- ✅ Зарегистрированы стили футера: assets/css/block-styles/blocks-footer.css
+
 ### 2. **inc/core/init.php** - Ядро темы
 
 - **Статус**: 🔄 Обновлён (~30 строк)
@@ -205,6 +207,17 @@ WordPress требование: 6.9+
 
 ---
 
+### 11. **inc/tokens/** - Token Manager (новая модульная папка)
+
+- **Статус**: ✨ Новая директория
+- **Файлы**:
+  - `inc/tokens/config.php` — конфиг токенов темы (`vlna_a_laska_get_token_config()`)
+  - `inc/tokens/extractor.php` — извлечение и нормализация токенов (`vlna_a_laska_get_theme_tokens()`, `vlna_a_laska_normalize_tokens()`)
+  - `inc/tokens/exporter.php` — экспорт в CSS через `wp_add_inline_style()` и хуки для фронта/редактора
+  - `inc/tokens/init.php` — bootstrap модуля (подключает три файла выше)
+
+**Цель**: Чтение токенов из `theme.json` / `wp_get_global_settings()`, нормализация и экспорт CSS переменных в `:root` и `.editor-styles-wrapper`.
+
 ## 📄 Дополнительная документация (прочитайте для понимания)
 
 1. **OPTIMIZATION_GUIDE.md** - Начните отсюда для понимания всех оптимизаций
@@ -214,6 +227,21 @@ WordPress требование: 6.9+
 5. **THEME_JSON_WP69_RECOMMENDATIONS.json** - Используйте как основу для вашего theme.json
 
 ---
+
+## 🛠️ Последние изменения — рефактор модулей (30 января 2026)
+
+- Перенесён код работы с ассетами и регистрацией/подключением стилей/скриптов в модуль: `inc/core/assets.php`.
+- Перенесены хуки для предзагрузки шрифтов и фильтры атрибутов изображений в: `inc/core/enqueue.php`.
+- Перенесены init/compat/customizer/WC-email/статусы в: `inc/core/theme-setup.php`.
+- Добавлена папка токенов: `inc/tokens/` с файлами `init.php`, `config.php`, `extractor.php`, `exporter.php`.
+- Созданы резервные копии изменённых корневых файлов: `functions.php.bak`, `theme.json.bak`.
+
+Файлы, затронутые рефактором:
+
+- Изменено: `functions.php` (рефактор: удалены детальные реализации, подключены модули).
+- Созданы: `inc/core/assets.php`, `inc/core/enqueue.php`, `inc/core/theme-setup.php`, `inc/tokens/*`.
+
+Рекомендация: после деплоя проверить, что серверная среда содержит PHP CLI или Docker для локального lint и прогнать быстро `php -l` по всем PHP-файлам.
 
 ## 🔄 Файлы которые НЕ были изменены
 
@@ -302,6 +330,6 @@ WordPress требование: 6.9+
 
 - Создан/минимизирован локальный файл `assets/css/modern-normalize.min.css` (modern-normalize v3.0.1).
   - Подключение modern-normalize теперь предпочитает локальную копию с CDN‑фоллбеком и имеет приоритет загрузки 5.
-   - Подключение modern-normalize теперь строго локальное (CDN‑фоллбек удалён) и имеет приоритет загрузки 5.
+  - Подключение modern-normalize теперь строго локальное (CDN‑фоллбек удалён) и имеет приоритет загрузки 5.
 
   Эти изменения помечены `@since 1.0.6` в `functions.php`.

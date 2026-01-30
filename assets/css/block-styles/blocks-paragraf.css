@@ -1,0 +1,46 @@
+.vlna-contact-footer-text {
+  font-family: "Quicksand", sans-serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(16px, 2vw, 18px) !important;
+  line-height: 1.6 !important;
+  color: var(--wp--preset--color--contrast, #1a2a40) !important;
+  text-align: center !important;
+
+  /* Управление пространством */
+  max-width: 800px !important;
+  margin: 0 auto !important;
+
+  /* Убираем стандартные инлайновые паддинги WP, если они мешают */
+  padding: 0 !important;
+}
+
+/* assets/css/blocks-paragraf.css */
+
+/* Обнуляем стандартные марджины для всех параграфов в инфо-секциях */
+.vlna-info-page .vlna-inner-section p {
+  font-family: "Nunito Sans", sans-serif !important;
+  font-size: 17.5px !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  color: #433e3a !important;
+  text-align: center !important;
+  max-width: 850px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+
+  /* Обнуляем марджины, чтобы убрать лишние "оранжевые" зоны */
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Задаем четкий отступ ТОЛЬКО между идущими подряд параграфами */
+.vlna-info-page .vlna-inner-section p + p {
+  margin-top: 15px !important;
+}
+
+/* Стилизация первого абзаца */
+.vlna-info-page .vlna-inner-section p:first-of-type {
+  font-weight: 600 !important;
+  /* Убеждаемся, что сверху первого абзаца нет лишнего места */
+  margin-top: 0 !important;
+}

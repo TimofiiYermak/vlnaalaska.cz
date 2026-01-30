@@ -1,14 +1,90 @@
-.vlna-top-bar .uagb-icon-list__wrap {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-    margin: 0 !important;
+/* Стилизация отдельных блоков-карточек слева */
+.vlna-contact-card {
+  background: #ffffff !important;
+  border-radius: 15px !important;
+  padding: 30px !important;
+  margin-bottom: 25px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #f0f0f0 !important;
+  transition: transform 0.3s ease !important;
 }
 
-.vlna-top-bar .uagb-icon-list__label {
-    font-size: 0.75rem !important;
-    line-height: 1 !important;
-    color: #FDF9F3 !important;
-    font-family: 'Nunito Sans', sans-serif !important;
-    white-space: nowrap !important;
+.vlna-contact-card:hover {
+  transform: translateY(-5px) !important;
+}
+
+/* Настройка заголовков внутри этих карточек */
+.vlna-contact-card h3 {
+  font-family: "Quicksand", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 22px !important;
+  margin-top: 0 !important;
+  margin-bottom: 15px !important;
+  text-align: center !important;
+}
+
+/* Текст и списки внутри карточек */
+.vlna-contact-card .uagb-icon-list__wrap,
+.vlna-contact-card p {
+  font-family: "Nunito Sans", sans-serif !important;
+  font-size: 16px !important;
+  color: #433e3a !important;
+}
+
+/* Стилизация иконок внутри карточек контактов */
+.vlna-contact-card .uagb-icon-list__source-wrap {
+  color: #433e3a !important; /* Цвет как у текста для строгого стиля, либо твой акцентный */
+  font-size: 24px !important;
+  margin-right: 15px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Если иконка находится над заголовком (как в блоке Email на макете) */
+.vlna-contact-card .uagb-ifb-icon-wrap {
+  margin-bottom: 15px !important;
+  font-size: 32px !important;
+  color: #1a2a40 !important;
+}
+
+/* Центрирование иконок и текста в списке */
+.vlna-contact-card .uagb-icon-list__item {
+  align-items: center !important;
+  display: flex !important;
+  padding-bottom: 12px !important;
+}
+
+/* Убираем отступ у последней иконки в списке */
+.vlna-contact-card .uagb-icon-list__item:last-child {
+  padding-bottom: 0 !important;
+}
+
+/* Стили для иконки WhatsApp внутри карточки (Info Box) */
+.vlna-contact-card .uagb-ifb-icon-wrap svg {
+  width: 50px !important;
+  height: 50px !important;
+  fill: #25d366 !important; /* Фирменный зеленый */
+  margin-bottom: 10px;
+}
+
+/* Центрируем содержимое в карточке WhatsApp */
+.vlna-contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Стилизация кнопки плагина WhatsApp */
+.nta_wa_button .wa__button {
+  border-radius: 50px !important; /* Делаем кнопку овальной */
+  padding: 10px 20px !important;
+  box-shadow: 0 4px 10px rgba(45, 183, 66, 0.3) !important;
+  margin-top: 10px !important;
+}
+
+/* Убираем лишние паддинги у внутреннего Info Box */
+.vlna-contact-card .uagb-ifb-content {
+  padding: 0 !important;
 }

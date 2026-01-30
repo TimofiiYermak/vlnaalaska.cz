@@ -1,18 +1,162 @@
-.vlna-top-bar {
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    flex-wrap: nowrap !important;
-    padding: 8px 4% !important;
-    background-color: var(--wp--preset--color--top-bar) !important;
-    width: 100% !important;
-    min-height: auto !important;
+/* --- Глобальный ограничитель контента (Main Shell) --- */
+
+/* Применяем к корневым контейнерам Spectra, которым вручную задан наш класс */
+.uagb-is-root-container.vlna-main-content-container {
+  padding-left: 4% !important;
+  padding-right: 4% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+
+  /* Стандартный вертикальный отступ для всех страниц */
+  padding-top: clamp(30px, 6vh, 60px) !important;
+  padding-bottom: clamp(30px, 6vh, 60px) !important;
 }
 
-/* Состояние для Mobile First */
+/* Центрирование внутреннего содержимого согласно настройкам темы */
+.vlna-main-content-container > .uagb-container-inner-blocks-wrap {
+  max-width: var(--wp--style--global--content-size, 1200px);
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100%;
+}
+
+/* Адаптивность для мобильных экранов */
 @media (max-width: 767px) {
-    .vlna-top-bar {
-        display: none !important;
-    }
+  .uagb-is-root-container.vlna-main-content-container {
+    padding-left: 4% !important; /* На мобильных чуть больше для удобства */
+    padding-right: 4% !important;
+    padding-top: 25px !important;
+    padding-bottom: 25px !important;
+  }
+}
+.vlna-hero-divider {
+  margin-top: 35px !important;
+  margin-bottom: 35px !important;
+  opacity: 0.8;
+}
+
+.vlna-hero-section {
+  /* Используем ваш темный цвет #433E3AE6 как оверлей */
+  background-color: #433e3ae6 !important;
+}
+
+.vlna-hero-section > .uagb-container-inner-blocks-wrap {
+  padding: 20px !important; /* Уменьшаем внутренний паддинг, так как внешний сделаем в админке */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0 !important; /* Убираем стандартный зазор Spectra, чтобы управлять им через margin */
+}
+
+@media (max-width: 783px) {
+  .vlna-hero-section {
+    padding-top: 70px !important;
+    padding-bottom: 70px !important;
+  }
+
+  .vlna-hero-section > .uagb-container-inner-blocks-wrap {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    gap: 10px !important; /* Уменьшаем щели между блоками Spectra */
+  }
+}
+
+/* Общие отступы для всех главных секций страницы */
+.home-category-section,
+.home-usp-section,
+.home-news-section {
+  padding-top: 60px !important;
+  padding-bottom: 60px !important;
+}
+
+/* Настройка сетки */
+.home-card-grid {
+  gap: 25px !important; /* Единый шаг между карточками */
+}
+
+/* ФИРМЕННАЯ КАРТОЧКА (Info Box) */
+.home-info-card {
+  background: #ffffff !important;
+  border-radius: 15px !important;
+  padding: 25px !important;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease !important;
+
+  /* Тень, как в предыдущих разделах */
+  box-shadow: 0 10px 30px rgba(181, 129, 114, 0.1) !important;
+  border: 1px solid rgba(181, 129, 114, 0.05) !important;
+}
+
+.home-info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(181, 129, 114, 0.15) !important;
+}
+
+/* Стилизация изображений внутри Info Box */
+.home-info-card .uagb-ifb-image-content img {
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* Фикс для флекс-сетки в категориях */
+.home-card-grid.uagb-layout-flex {
+  justify-content: center;
+  gap: 25px !important;
+}
+
+/* Стилизация заголовков внутри карточек категорий */
+.home-card-grid .uagb-ifb-title a {
+  color: #444 !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+
+/* Убираем лишние отступы у цитат (pullquote) */
+.home-category-section .wp-block-pullquote,
+.home-usp-section .wp-block-pullquote,
+.home-news-section .wp-block-pullquote {
+  margin-top: 0 !important;
+  margin-bottom: 30px !important;
+  color: #888 !important;
+}
+
+/* Универсальные отступы для описаний внутри линий */
+.vlna-inner-section .wp-block-pullquote p {
+  margin: 10px 0 !important;
+  padding: 0 10px !important;
+}
+
+/* Применяем стиль карточки ко всем Группам и Контейнерам, ИСКЛЮЧАЯ Хедер, Футер и Херо-секцию */
+.wp-block-group.has-background:not(header *):not(footer *):not(
+    .vlna-hero-section
+  ),
+.uagb-block-container.has-background:not(.vlna-header *):not(
+    .vlna-footer-main *
+  ):not(.vlna-hero-section) {
+  background: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 20px !important;
+  padding: 30px !important;
+  margin-bottom: 30px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 10px 30px rgba(181, 129, 114, 0.05) !important;
+}
+
+/* Сетка для страницы контактов */
+.vlna-contact-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 40px !important;
+  align-items: stretch !important; /* Растягивает внутренние контейнеры по высоте */
+  margin-top: 40px !important;
+}
+
+@media (max-width: 991px) {
+  .vlna-contact-grid {
+    grid-template-columns: 1fr !important;
+  }
 }

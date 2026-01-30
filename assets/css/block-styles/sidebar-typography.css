@@ -1,0 +1,17 @@
+/* Заголовки блоков (H3) */
+.vlna-sidebar-section .uagb-heading-text {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: #433E3A !important;
+    margin-bottom: 10px !important;
+    text-align: left !important;
+}
+
+/* Описания под заголовками */
+.vlna-sidebar-section .uagb-desc-text, 
+.vlna-sidebar-section p {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    color: #6D6761 !important;
+    margin-bottom: 15px !important;
+}

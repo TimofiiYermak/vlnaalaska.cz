@@ -1,19 +1,21 @@
 .vlna-top-bar {
-  display: flex !important;
-  flex-direction: row !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  flex-wrap: nowrap !important;
-  padding: 8px 4% !important;
-  background-color: var(--wp--preset--color--top-bar) !important;
-  width: 100% !important;
-  min-height: auto !important;
+  /* Mobile-first: скрываем по умолчанию на маленьких экранах */
+  display: none !important;
 }
 
-/* Состояние для Mobile First */
-@media (max-width: 767px) {
+/* Показываем Top Bar на экранах от 768px и шире */
+@media (min-width: 768px) {
   .vlna-top-bar {
-    display: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    padding: var(--wp--preset--spacing--xx-small)
+      var(--wp--style--root--padding-right) !important;
+    background-color: var(--wp--preset--color--top-bar) !important;
+    width: 100% !important;
+    min-height: auto !important;
   }
 }
 .vlna-top-bar .uagb-icon-list__wrap {
@@ -30,7 +32,7 @@
   font-family: "Nunito Sans", sans-serif !important;
   white-space: nowrap !important;
 }
-.vlna-top-bar .uagb-block-d897646b {
+.vlna-top-bar .wp-block-uagb-buttons {
   flex: 1 1 auto !important;
   display: flex !important;
   justify-content: flex-end !important;
@@ -42,7 +44,7 @@
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   justify-content: flex-end !important;
-  gap: var(--vlna--gap-small) !important;
+  gap: var(--wp--style--block-gap) !important;
 }
 
 .vlna-top-bar .uagb-button__link {
@@ -97,7 +99,7 @@
 
   .vlna-main-nav ul.wp-block-navigation__container {
     display: flex !important;
-    gap: var(--vlna--gap-small) !important;
+    gap: var(--wp--style--block-gap) !important;
     margin: 0 !important;
     padding: 0 !important;
     list-style: none !important;
@@ -111,7 +113,21 @@
   gap: 20px !important;
   flex-shrink: 0 !important;
 }
+.vlna-header {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
 
+  /* Устанавливаем 4% слева и справа для синхронизации с Top Bar */
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  padding-left: 4% !important;
+  padding-right: 4% !important;
+
+  height: 80px !important;
+}
 /* ==========================================================================
    2. МОБИЛЬНАЯ И ПЛАНШЕТНАЯ ШАПКА (ДО 968px)
    ========================================================================== */
@@ -153,7 +169,7 @@
   }
 
   .vlna-header-icons {
-    gap: 12px !important;
+    gap: var(--wp--style--block-gap) !important;
   }
 
   .vlna-header-logo {
@@ -185,7 +201,7 @@
 .wp-block-navigation__responsive-container-content {
   display: flex !important;
   gap: var(
-    --vlna--gap-small
+    --wp--style--block-gap
   ) !important; /* Тот самый GAP, который вы просили */
 }
 

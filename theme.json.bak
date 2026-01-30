@@ -1,0 +1,682 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.9/theme.json",
+  "version": 3,
+  "customTemplates": [
+    {
+      "name": "blank",
+      "postTypes": ["page", "post"],
+      "title": "Blank"
+    },
+    {
+      "name": "full-width",
+      "postTypes": ["page", "post"],
+      "title": "Full width"
+    },
+    {
+      "name": "blog-listing",
+      "postTypes": ["page"],
+      "title": "Blog Listing"
+    },
+    {
+      "name": "page-no-gap",
+      "postTypes": ["page"],
+      "title": "Page (No Gap)"
+    },
+    {
+      "name": "page-no-title",
+      "postTypes": ["page"],
+      "title": "Page (No Title / Feature Image)"
+    },
+    {
+      "name": "single-product",
+      "postTypes": ["product"],
+      "title": "Single Product"
+    },
+    {
+      "name": "cart",
+      "postTypes": ["product"],
+      "title": "Cart"
+    },
+    {
+      "name": "checkout",
+      "postTypes": ["product"],
+      "title": "Checkout"
+    },
+    {
+      "name": "order-confirmation",
+      "postTypes": ["product"],
+      "title": "Order Confirmation"
+    },
+    {
+      "name": "archive-product",
+      "postTypes": ["product"],
+      "title": "Archive Product"
+    }
+  ],
+  "settings": {
+    "appearanceTools": true,
+    "blocks": {
+      "core/image": {
+        "appearanceTools": true,
+        "color": {
+          "background": true,
+          "custom": true,
+          "customDuotone": true,
+          "customGradient": true,
+          "defaultDuotone": true,
+          "defaultGradients": true,
+          "defaultPalette": true,
+          "duotone": [
+            {
+              "colors": ["#009AFF", "#009AFF"],
+              "name": "Primary",
+              "slug": "primary"
+            },
+            {
+              "colors": ["#354262", "#354262"],
+              "name": "Secondary",
+              "slug": "secondary"
+            },
+            {
+              "colors": ["#ffffff", "#ffffff"],
+              "name": "Light",
+              "slug": "light"
+            }
+          ],
+          "gradients": [
+            {
+              "gradient": "linear-gradient(285deg, #009AFF -1.5%, #354262 100%)",
+              "name": "Primary",
+              "slug": "primary"
+            }
+          ],
+          "palette": [
+            {
+              "color": "#FDF9F3",
+              "name": "Base / Pozadí",
+              "slug": "base"
+            },
+            {
+              "color": "#433E3A",
+              "name": "Contrast / Text",
+              "slug": "contrast"
+            },
+            {
+              "color": "#B58172",
+              "name": "Primary / Akcent",
+              "slug": "primary"
+            },
+            {
+              "color": "#EFE4DA",
+              "name": "Secondary / Povrch",
+              "slug": "secondary"
+            }
+          ],
+          "text": true
+        },
+        "custom": {
+          "borderRadius": {
+            "full": "999px",
+            "large": "16px",
+            "medium": "12px",
+            "small": "8px",
+            "xLarge": "20px",
+            "xSmall": "6px",
+            "xxLarge": "24px",
+            "xxSmall": "4px"
+          },
+          "fluid": {
+            "fontSize": {
+              "large": "clamp(18px, 2.2vw, 20px)",
+              "medium": "clamp(16px, 1.8vw, 18px)",
+              "small": "clamp(14px, 1.6vw, 16px)",
+              "x-large": "clamp(24px, 3vw, 28px)",
+              "x-small": "clamp(12px, 1.5vw, 14px)",
+              "xx-large": "clamp(28px, 3.6vw, 36px)",
+              "xxx-large": "clamp(36px, 4.8vw, 48px)",
+              "xxxx-large": "clamp(48px, 7.2vw, 72px)"
+            },
+            "padding": "clamp(2px, .5vw, 12px)"
+          },
+          "fontWeight": {
+            "black": 900,
+            "bold": 700,
+            "extraBold": 800,
+            "extraLight": 200,
+            "light": 300,
+            "medium": 500,
+            "regular": 400,
+            "semiBold": 600,
+            "thin": 100
+          },
+          "lineHeight": {
+            "initial": 1,
+            "large": 1.6,
+            "medium": 1.45,
+            "small": 1.4,
+            "xSmall": 1.3,
+            "xxSmall": 1.2
+          }
+        },
+        "layout": {
+          "contentSize": "900px",
+          "wideSize": "1300px"
+        },
+        "lightbox": {
+          "allowEditing": true,
+          "enabled": true
+        },
+        "shadow": {
+          "defaultPresets": true,
+          "presets": []
+        },
+        "spacing": {
+          "customSpacingSize": true,
+          "defaultSpacingSizes": false,
+          "spacingScale": {
+            "default": {
+              "increment": 1.5,
+              "mediumStep": 1.5,
+              "operator": "*",
+              "steps": 7,
+              "unit": "rem"
+            }
+          },
+          "spacingSizes": [
+            {
+              "name": "XX Small",
+              "size": "8px",
+              "slug": "xx-small"
+            },
+            {
+              "name": "X Small",
+              "size": "15px",
+              "slug": "x-small"
+            },
+            {
+              "name": "Small",
+              "size": "24px",
+              "slug": "small"
+            },
+            {
+              "name": "Medium",
+              "size": "32px",
+              "slug": "medium"
+            },
+            {
+              "name": "Large",
+              "size": "48px",
+              "slug": "large"
+            },
+            {
+              "name": "X Large",
+              "size": "64px",
+              "slug": "x-large"
+            },
+            {
+              "name": "XX Large",
+              "size": "96px",
+              "slug": "xx-large"
+            }
+          ],
+          "units": ["%", "px", "em", "rem", "vh", "vw"]
+        },
+        "typography": {
+          "customFontSize": true,
+          "defaultFontSizes": false,
+          "dropCap": true,
+          "fontFamilies": [
+            {
+              "fontFace": [
+                {
+                  "fontDisplay": "swap",
+                  "fontFamily": "Poppins",
+                  "fontStretch": "",
+                  "fontStyle": "normal",
+                  "fontWeight": "100",
+                  "src": ["file:./assets/fonts/poppins/poppins-thin.woff2"]
+                },
+                {
+                  "fontDisplay": "swap",
+                  "fontFamily": "Poppins",
+                  "fontStretch": "",
+                  "fontStyle": "normal",
+                  "fontWeight": "300",
+                  "src": ["file:./assets/fonts/poppins/poppins-light.woff2"]
+                },
+                {
+                  "fontDisplay": "swap",
+                  "fontFamily": "Poppins",
+                  "fontStretch": "",
+                  "fontStyle": "normal",
+                  "fontWeight": "400",
+                  "src": ["file:./assets/fonts/poppins/poppins-regular.woff2"]
+                },
+                {
+                  "fontDisplay": "swap",
+                  "fontFamily": "Poppins",
+                  "fontStretch": "",
+                  "fontStyle": "normal",
+                  "fontWeight": "500",
+                  "src": ["file:./assets/fonts/poppins/poppins-medium.woff2"]
+                },
+                {
+                  "fontDisplay": "swap",
+                  "fontFamily": "Poppins",
+                  "fontStretch": "",
+                  "fontStyle": "normal",
+                  "fontWeight": "600",
+                  "src": ["file:./assets/fonts/poppins/poppins-semibold.woff2"]
+                },
+                {
+                  "fontDisplay": "swap",
+                  "fontFamily": "Poppins",
+                  "fontStretch": "",
+                  "fontStyle": "normal",
+                  "fontWeight": "700",
+                  "src": ["file:./assets/fonts/poppins/poppins-bold.woff2"]
+                }
+              ],
+              "fontFamily": "\"Poppins\", sans-serif",
+              "name": "Poppins",
+              "slug": "body"
+            },
+            {
+              "fontFace": [
+                {
+                  "fontFamily": "Quicksand",
+                  "fontStyle": "normal",
+                  "fontWeight": "500",
+                  "src": "https://vlnaalaska.cz/wp-content/uploads/fonts/6xK-dSZaM9iE8KbpRA_LJ3z8mH9BOJvgkM0o18S0wx40QDw.woff2"
+                },
+                {
+                  "fontFamily": "Quicksand",
+                  "fontStyle": "normal",
+                  "fontWeight": "600",
+                  "src": "https://vlnaalaska.cz/wp-content/uploads/fonts/6xK-dSZaM9iE8KbpRA_LJ3z8mH9BOJvgkCEv18S0wx40QDw.woff2"
+                },
+                {
+                  "fontFamily": "Quicksand",
+                  "fontStyle": "normal",
+                  "fontWeight": "700",
+                  "src": "https://vlnaalaska.cz/wp-content/uploads/fonts/6xK-dSZaM9iE8KbpRA_LJ3z8mH9BOJvgkBgv18S0wx40QDw.woff2"
+                }
+              ],
+              "fontFamily": "Quicksand, sans-serif",
+              "name": "Quicksand",
+              "slug": "quicksand"
+            },
+            {
+              "fontFace": [
+                {
+                  "fontFamily": "\"Nunito Sans\"",
+                  "fontStyle": "normal",
+                  "fontWeight": "400",
+                  "src": "https://vlnaalaska.cz/wp-content/uploads/fonts/pe1mMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp5F5bxqqtQ1yiU4G1ilnsV8kA_Ykqw.woff2"
+                },
+                {
+                  "fontFamily": "\"Nunito Sans\"",
+                  "fontStyle": "normal",
+                  "fontWeight": "600",
+                  "src": "https://vlnaalaska.cz/wp-content/uploads/fonts/pe1mMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp5F5bxqqtQ1yiU4GCC5nsV8kA_Ykqw.woff2"
+                }
+              ],
+              "fontFamily": "\"Nunito Sans\", sans-serif",
+              "name": "Nunito Sans",
+              "slug": "nunito-sans"
+            }
+          ],
+          "fontSizes": [
+            {
+              "fluid": {
+                "max": "14px",
+                "min": "12px"
+              },
+              "name": "X Small",
+              "size": "var(--wp--custom--fluid--font-size--x-small)",
+              "slug": "x-small"
+            },
+            {
+              "fluid": {
+                "max": "16px",
+                "min": "14px"
+              },
+              "name": "Small",
+              "size": "var(--wp--custom--fluid--font-size--small)",
+              "slug": "small"
+            },
+            {
+              "fluid": {
+              "max": "18px",
+              "min": "16px"
+            },
+            "name": "Medium",
+            "size": "var(--wp--custom--fluid--font-size--medium)",
+            "slug": "medium"
+          },
+          {
+            "fluid": {
+              "max": "22px",
+              "min": "20px"
+            },
+            "name": "Large",
+            "size": "var(--wp--custom--fluid--font-size--large)",
+            "slug": "large"
+          },
+          {
+            "fluid": {
+              "max": "28px",
+              "min": "24px"
+            },
+            "name": "X Large",
+            "size": "var(--wp--custom--fluid--font-size--x-large)",
+            "slug": "x-large"
+          },
+          {
+            "fluid": {
+              "max": "36px",
+              "min": "28px"
+            },
+            "name": "XX Large",
+            "size": "var(--wp--custom--fluid--font-size--xx-large)",
+            "slug": "xx-large"
+          },
+          {
+            "fluid": {
+              "max": "48px",
+              "min": "36px"
+            },
+            "name": "XXX Large",
+            "size": "var(--wp--custom--fluid--font-size--xxx-large)",
+            "slug": "xxx-large"
+          },
+          {
+            "fluid": {
+              "max": "72px",
+              "min": "48px"
+            },
+            "name": "XXXX Large",
+            "size": "var(--wp--custom--fluid--font-size--xxxx-large)",
+            "slug": "xxxx-large"
+          }
+        ],
+        "fontStyle": true,
+        "fontWeight": true,
+        "letterSpacing": true,
+        "textAlign": true,
+        "textDecoration": true,
+        "textTransform": true,
+        "writingMode": false
+      }
+    },
+    "color": {
+      "duotone": [
+        {
+          "colors": ["#009AFF", "#009AFF"],
+          "name": "Primary",
+          "slug": "primary"
+        },
+        {
+          "colors": ["#354262", "#354262"],
+          "name": "Secondary",
+          "slug": "secondary"
+        },
+        {
+          "colors": ["#ffffff", "#ffffff"],
+          "name": "Light",
+          "slug": "light"
+        }
+      ],
+      "gradients": [
+        {
+          "gradient": "linear-gradient(285deg, #009AFF -1.5%, #354262 100%)",
+          "name": "Primary",
+          "slug": "primary"
+        }
+      ],
+      "palette": [
+        {
+          "color": "#FDF9F3",
+          "name": "Base / Pozadí",
+          "slug": "base"
+        },
+        {
+          "color": "#433E3A",
+          "name": "Contrast / Text",
+          "slug": "contrast"
+        },
+        {
+          "color": "#433E3AE6",
+          "name": "Top Bar / Overlay",
+          "slug": "top-bar"
+        },
+        {
+          "color": "#B58172",
+          "name": "Primary / Akcent",
+          "slug": "primary"
+        },
+        {
+          "color": "#EFE4DA",
+          "name": "Secondary / Povrch",
+          "slug": "secondary"
+        },
+        {
+          "color": "#FFFFFF",
+          "name": "White",
+          "slug": "white"
+        }
+      ]
+    },
+    "custom": {
+      "borderRadius": {
+        "medium": "15px",
+        "xLarge": "30px",
+        "xxLarge": "40px"
+      },
+      "fluid": {
+        "fontSize": {
+          "x-small": "clamp(11px, 0.8vw, 13px)",
+          "small": "14px",
+          "medium": "clamp(17px, 1.1rem, 19px)",
+          "large": "clamp(19px, 2.2vw, 22px)",
+          "x-large": "clamp(24px, 3vw, 28px)"
+        },
+        "padding": "clamp(4px, 1vw, 12px)"
+      },
+      "fontWeight": {
+        "regular": 400,
+        "semiBold": 600,
+        "bold": 700
+      },
+      "lineHeight": {
+        "xxSmall": 1.25,
+        "medium": 1.55,
+        "large": 1.7
+      }
+    },
+    "layout": {
+      "contentSize": "900px",
+      "wideSize": "1300px"
+    },
+    "shadow": {
+      "presets": []
+    },
+    "spacing": {
+      "customSpacingSize": true,
+      "defaultSpacingSizes": false,
+      "spacingSizes": [
+        {
+          "name": "Micro",
+          "size": "5px",
+          "slug": "micro"
+        },
+        {
+          "name": "XX Small",
+          "size": "8px",
+          "slug": "xx-small"
+        },
+        {
+          "name": "X Small",
+          "size": "16px",
+          "slug": "x-small"
+        },
+        {
+          "name": "Small",
+          "size": "24px",
+          "slug": "small"
+        },
+        {
+          "name": "Medium",
+          "size": "clamp(32px, 5vw, 48px)",
+          "slug": "medium"
+        },
+        {
+          "name": "Large",
+          "size": "64px",
+          "slug": "large"
+        },
+        {
+          "name": "X Large",
+          "size": "100px",
+          "slug": "x-large"
+        }
+      ],
+      "units": ["px", "rem", "vh", "vw"]
+    },
+    "typography": {
+      "customFontSize": true,
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "fontFace": [
+            {
+              "fontFamily": "Quicksand",
+              "fontStyle": "normal",
+              "fontWeight": "500",
+              "src": [
+                "file:./assets/fonts/quicksand/quicksand-500-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Quicksand",
+              "fontStyle": "normal",
+              "fontWeight": "600",
+              "src": [
+                "file:./assets/fonts/quicksand/quicksand-600-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Quicksand",
+              "fontStyle": "normal",
+              "fontWeight": "700",
+              "src": [
+                "file:./assets/fonts/quicksand/quicksand-700-normal.woff2"
+              ]
+            }
+          ],
+          "fontFamily": "Quicksand, sans-serif",
+          "name": "Quicksand (Заголовки)",
+          "slug": "quicksand"
+        },
+        {
+          "fontFace": [
+            {
+              "fontFamily": "\"Nunito Sans\"",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": [
+                "file:./assets/fonts/nunito-sans/nunito-sans-400-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "\"Nunito Sans\"",
+              "fontStyle": "normal",
+              "fontWeight": "600",
+              "src": [
+                "file:./assets/fonts/nunito-sans/nunito-sans-600-normal.woff2"
+              ]
+            }
+          ],
+          "fontFamily": "\"Nunito Sans\", sans-serif",
+          "name": "Nunito Sans (Текст)",
+          "slug": "body"
+        }
+      ],
+      "fontSizes": [
+        {
+          "name": "X Small",
+          "size": "var(--wp--custom--fluid--font-size--x-small)",
+          "slug": "x-small"
+        },
+        {
+          "name": "Small",
+          "size": "var(--wp--custom--fluid--font-size--small)",
+          "slug": "small"
+        },
+        {
+          "name": "Medium",
+          "size": "var(--wp--custom--fluid--font-size--medium)",
+          "slug": "medium"
+        },
+        {
+          "name": "Large",
+          "size": "var(--wp--custom--fluid--font-size--large)",
+          "slug": "large"
+        },
+        {
+          "name": "X Large",
+          "size": "var(--wp--custom--fluid--font-size--x-large)",
+          "slug": "x-large"
+        }
+      ]
+    },
+    "useRootPaddingAwareAlignments": true
+  },
+  "styles": {
+    "root": {
+      "css": ":root {\n        --vlna--close-size: 50px;\n        --vlna--close-icon-size: 32px;\n        --vlna--close-icon-size-mobile: 30px;\n        --vlna--gap-small: var(--wp--preset--spacing--x-small, 24px);\n      }"
+    },
+    "blocks": {
+      "core/archives": {
+        "elements": {
+          "link": {
+            "typography": {
+              "textDecoration": "none"
+            }
+          }
+        }
+      },
+      "core/button": {
+        "border": {
+          "radius": {
+            "bottomLeft": "40px",
+            "bottomRight": "40px",
+            "topLeft": "40px",
+            "topRight": "40px"
+          }
+        },
+        "color": {
+          "background": "var(--wp--preset--color--primary)",
+          "text": "var(--wp--preset--color--base)"
+        },
+        "elements": {
+          "link": {
+            "color": {
+              "text": "var(--wp--preset--color--base)"
+            }
+          }
+        },
+        "spacing": {
+          "padding": {
+            "bottom": "var(--wp--preset--spacing--x-small)",
+            "left": "30px",
+            "right": "30px",
+            "top": "var(--wp--preset--spacing--x-small)"
+          }
+        },
+        "typography": {
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      },
+... (backup truncated)

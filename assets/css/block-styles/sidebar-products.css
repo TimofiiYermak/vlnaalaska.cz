@@ -1,0 +1,21 @@
+/* Компактный вид товаров в сайдбаре */
+.vlna-sidebar-products .wc-block-grid__product {
+    text-align: left !important;
+    margin-bottom: 20px !important;
+}
+
+.vlna-sidebar-products .wp-block-post-title {
+    font-size: 0.9rem !important;
+    margin-top: 8px !important;
+}
+
+.vlna-sidebar-products .wc-block-components-product-price {
+    font-size: 0.85rem !important;
+    font-weight: bold;
+}
+
+/* Уменьшаем кнопку купить в сайдбаре */
+.vlna-sidebar-products .wp-block-woocommerce-product-button .wp-block-button__link {
+    font-size: 0.8rem !important;
+    padding: 8px !important;
+}

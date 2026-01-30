@@ -1,0 +1,128 @@
+/* Контейнер списка товаров */
+.home-news-section .wc-block-product-template {
+  gap: 30px !important;
+}
+
+/* Карточка товара */
+.home-news-section .wc-block-product {
+  background: #ffffff;
+  border-radius: 15px !important;
+  padding: 20px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 10px 25px rgba(181, 129, 114, 0.08) !important;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(181, 129, 114, 0.05);
+}
+
+.home-news-section .wc-block-product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(181, 129, 114, 0.15) !important;
+}
+
+/* Изображение товара */
+.home-news-section .wc-block-components-product-image img {
+  border-radius: 10px !important;
+  margin-bottom: 15px;
+}
+
+/* Кнопка "Přidat do košíku" в новинках */
+.home-news-section .wp-block-woocommerce-product-button .wp-block-button__link {
+  background-color: #b38b7d !important; /* Ваш фирменный цвет */
+  border-radius: 50px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  font-size: 0.8rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.home-news-section
+  .wp-block-woocommerce-product-button
+  .wp-block-button__link:hover {
+  background-color: #966f62 !important;
+  filter: brightness(1.1);
+}
+
+/* Универсальный стиль для карточек товаров (в сайдбаре и в списках) */
+.wc-block-product {
+  /* Полупрозрачный белый фон */
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(5px); /* Легкое размытие фона за карточкой */
+
+  border-radius: 15px !important;
+  padding: 15px !important;
+  margin-bottom: 20px !important;
+  list-style: none !important; /* Убираем точки списка, если они есть */
+
+  /* Мягкая тень с основным оттенком вашего бренда */
+  box-shadow: 0 4px 15px rgba(181, 129, 114, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+
+  transition: all 0.3s ease-in-out !important;
+}
+
+/* Эффект при наведении */
+.wc-block-product:hover {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.9
+  ) !important; /* Становится плотнее при наведении */
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(181, 129, 114, 0.15) !important;
+}
+
+/* Адаптация заголовков в сайдбаре */
+.wc-block-product .wp-block-post-title {
+  font-size: 1rem !important; /* Чуть меньше для сайдбара */
+  margin-top: 10px !important;
+  line-height: 1.3 !important;
+}
+
+/* Стилизация цены */
+.wc-block-product .wc-block-components-product-price {
+  margin-bottom: 10px !important;
+  color: #b38b7d; /* Ваш акцентный цвет */
+  font-weight: bold;
+}
+
+/* Компактная кнопка для сайдбара */
+.wc-block-product .wp-block-woocommerce-product-button .wp-block-button__link {
+  background-color: #b38b7d !important;
+  border-radius: 50px !important;
+  padding: 8px 15px !important;
+  font-size: 0.85rem !important;
+  width: 100% !important;
+  display: block;
+  border: none !important;
+}
+
+/* Если сайдбар имеет свой фон, уберем лишние отступы у списка */
+.wc-block-product-template.is-flex-container {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Совместимость: применять стиль и к элементам списка внутри шаблона */
+.wc-block-product,
+.wc-block-product-template li {
+  background: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(5px);
+  border-radius: 15px !important;
+  padding: 15px !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 6px 15px rgba(181, 129, 114, 0.05) !important;
+  transition: all 0.3s ease !important;
+  list-style: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Состояние при наведении */
+.wc-block-product:hover,
+.wc-block-product-template li:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 12px 25px rgba(181, 129, 114, 0.12) !important;
+}

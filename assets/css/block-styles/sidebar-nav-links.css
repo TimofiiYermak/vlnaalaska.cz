@@ -1,0 +1,31 @@
+/* Контейнер для кнопок-ссылок */
+.vlna-sidebar-nav .uagb-buttons__wrap {
+    flex-direction: column !important; /* Кнопки в столбик */
+    gap: 5px !important;
+}
+
+/* Стилизация каждой ссылки (бывшей кнопки) */
+.vlna-sidebar-nav .uagb-buttons-repeater {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 4px 0 !important;
+    justify-content: flex-start !important;
+    transition: transform 0.2s ease, color 0.2s ease !important;
+}
+
+/* Текст внутри ссылки */
+.vlna-sidebar-nav .uagb-button__link {
+    color: #433E3A !important;
+    font-size: 0.9rem !important;
+    text-decoration: none;
+}
+
+/* Эффект при наведении */
+.vlna-sidebar-nav .uagb-buttons-repeater:hover {
+    transform: translateX(5px); /* Легкий сдвиг вправо */
+}
+
+.vlna-sidebar-nav .uagb-buttons-repeater:hover .uagb-button__link {
+    color: #B58172 !important; /* Ваш акцентный цвет */
+}

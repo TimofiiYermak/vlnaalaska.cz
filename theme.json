@@ -507,6 +507,13 @@
         "xxSmall": 1.25,
         "medium": 1.55,
         "large": 1.7
+      },
+      "sureForms": {
+        "colorSchemePrimary": "#111c44",
+        "btnColorHover": "#1d2d63",
+        "colorSchemeTextOnPrimary": "#ffffff",
+        "labelFontSize": "16px",
+        "inputFieldFontSize": "16px"
       }
     },
     "layout": {
@@ -522,7 +529,7 @@
       "spacingSizes": [
         {
           "name": "Micro",
-          "size": "4px",
+          "size": "5px",
           "slug": "micro"
         },
         {
@@ -649,7 +656,7 @@
   },
   "styles": {
     "root": {
-      "css": ":root {\n        --vlna--close-size: 50px;\n        --vlna--close-icon-size: 32px;\n        --vlna--close-icon-size-mobile: 30px;\n        --vlna--gap-small: var(--wp--preset--spacing--x-small, 24px);\n        --vlna--container-inline-padding: 4%;\n        --vlna--container-vertical-padding: 10px;\n      }"
+      "css": ":root {\n        --vlna--close-size: 50px;\n        --vlna--close-icon-size: 32px;\n        --vlna--close-icon-size-mobile: 30px;\n        --vlna--gap-small: var(--wp--preset--spacing--x-small, 24px);\n      }"
     },
     "blocks": {
       "core/archives": {
@@ -1261,7 +1268,7 @@
       "blockGap": "1.5rem",
       "padding": {
         "bottom": "0px",
-        "left": "3vw",
+        "left": "4vw",
         "right": "3vw",
         "top": "0px"
       }

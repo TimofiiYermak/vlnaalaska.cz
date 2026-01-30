@@ -1,0 +1,259 @@
+/* ==========================================================================
+   BLOCK: FOOTER (Vlna Alaska) - Polished Style
+   ========================================================================== */
+
+/* 1. Главный контейнер: Компактные отступы */
+.vlna-footer-main {
+  background-color: var(--wp--preset--color--contrast) !important;
+  padding: 20px 4% !important; /* Синхронизация с Header */
+}
+
+/* 2. Вертикальный ритм и Gap */
+.vlna-footer-main .uagb-container-inner-blocks-wrap {
+  gap: 15px !important; /* Сблизили заголовки со списками */
+  align-items: flex-start !important;
+}
+
+/* Центрирование первой колонки */
+.vlna-footer-col:first-of-type {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+/* 3. Заголовки: Normal Case + Плавное подчеркивание */
+.vlna-footer-main h4,
+.vlna-footer-main .uagb-heading-text {
+  font-family: "Quicksand", sans-serif !important;
+  font-weight: 600 !important;
+  color: var(--wp--preset--color--base) !important;
+  font-size: 1.1rem !important;
+  text-transform: none !important; /* Возврат к Normal */
+  margin-bottom: 12px !important; /* Уплотнение ритма */
+
+  /* Подготовка к анимации линии */
+  position: relative !important;
+  display: inline-block !important;
+  padding-bottom: 4px !important;
+}
+
+/* Плавное появление подчеркивания (opacity) */
+.vlna-footer-main h4::after,
+.vlna-footer-main .uagb-heading-text::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #b58172; /* Акцент Primary */
+  opacity: 0; /* Скрыто по умолчанию */
+  transition: opacity 0.5s ease-in-out; /* Плавное проявление */
+}
+
+/* Проявление при наведении на колонку или заголовок */
+.vlna-footer-col:hover h4::after,
+.vlna-footer-col:hover .uagb-heading-text::after {
+  opacity: 1;
+}
+
+/* 4. Списки (Icon List) */
+.vlna-footer-col .uagb-icon-list__wrap {
+  gap: 6px !important; /* Плотность как в Top Bar */
+}
+
+.vlna-footer-col .uagb-icon-list__label {
+  font-family: "Nunito Sans", sans-serif !important;
+  font-size: 0.9rem !important;
+}
+
+/* 5. Copyright Bar */
+.vlna-footer-bottom {
+  background-color: var(--wp--preset--color--contrast) !important;
+  border-top: 1px solid var(--wp--preset--color--secondary) !important;
+  padding: 10px 4% !important;
+}
+
+.vlna-footer-bottom .uagb-container-inner-blocks-wrap {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.vlna-footer-bottom .vlna-footer-copy {
+  font-size: 0.75rem !important; /* Как в Top Bar */
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+/* ==========================================================================
+   6. Адаптивность: Гибкая сетка (767px и ниже)
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  /* Форсируем горизонтальный режим для главного контейнера Футера */
+  .vlna-footer-main.uagb-block-a479574d {
+    display: flex !important;
+    flex-direction: row !important; /* Перебиваем дефолтную колонку */
+    flex-wrap: wrap !important; /* Разрешаем перенос блоков */
+    justify-content: space-between !important;
+    gap: 20px 10px !important;
+  }
+
+  /* Внутренняя обертка Spectra (иногда она мешает флексам) */
+  .vlna-footer-main.uagb-block-a479574d > .uagb-container-inner-blocks-wrap {
+    display: contents !important; /* Позволяет дочерним колонкам напрямую участвовать во флексе родителя */
+  }
+
+  /* 1. ПЕРВАЯ КОЛОНКА: Логотип и описание (Всегда во всю ширину) */
+  .vlna-footer-col.uagb-block-737f889c {
+    flex: 1 0 100% !important; /* Занимает 100%, выталкивая остальных */
+    width: 100% !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid rgba(181, 129, 114, 0.2);
+    padding-bottom: 20px !important;
+  }
+
+  /* 2. ОСТАЛЬНЫЕ КОЛОНКИ: Играют шириной */
+  .vlna-footer-col.uagb-block-a03b1631, /* Informace */
+    .vlna-footer-col.uagb-block-45b01d2d, /* Rychlé odkazy */
+    .vlna-footer-col.uagb-block-f3b2c644  /* Kontaktujeme */ {
+    flex: 1 1 160px !important; /* Сжимаются до 160px, потом прыгают на новую строку */
+    margin: 0 !important;
+    min-width: 140px !important; /* Предел сжатия */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  /* Уменьшаем шрифты для мобильных, чтобы больше влезало в ряд */
+  .vlna-footer-main h4 {
+    font-size: 0.9rem !important;
+    white-space: nowrap !important;
+  }
+
+  .vlna-footer-main .uagb-icon-list__label {
+    font-size: 0.85rem !important;
+  }
+
+  /* Центрируем иконки */
+  .uagb-icon-list__wrap {
+    justify-content: center !important;
+  }
+}
+
+/* Для очень узких экранов (менее 400px) — если две колонки в ряд уже не лезут */
+@media (max-width: 400px) {
+  .vlna-footer-col:not(:first-of-type) {
+    flex: 1 0 100% !important; /* Выстраиваем в одну колонку */
+  }
+}
+/* Ключевые исправления: нормализация регистра, уплотнённый вертикальный ритм и мягкая анимация подчёркивания */
+/* ==========================================================================
+   BLOCK: FOOTER (Vlna Alaska) - Final Polish
+   ========================================================================== */
+
+/* 1. Главный контейнер */
+.vlna-footer-main {
+  background-color: var(--wp--preset--color--contrast) !important;
+  padding: 20px 4% !important; /* */
+}
+
+/* 2. Ритм: Еще сильнее уменьшаем зазор между заголовком и списком */
+.vlna-footer-main .uagb-container-inner-blocks-wrap {
+  gap: 8px !important; /* Максимальное уплотнение */
+  align-items: flex-start !important;
+}
+
+/* Центрирование первой колонки */
+.vlna-footer-col:first-of-type {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+/* 3. Заголовки: Normal Case + Инвертированная анимация */
+.vlna-footer-main h4,
+.vlna-footer-main .uagb-heading-text,
+.vlna-footer-title h1 {
+  /* Добавили селектор для названия сайта */
+  font-family: "Quicksand", sans-serif !important;
+  font-weight: 600 !important;
+  color: var(--wp--preset--color--base) !important;
+  font-size: 1.1rem !important;
+  text-transform: none !important;
+  margin-bottom: 8px !important; /* Прижали к списку */
+
+  position: relative !important;
+  display: inline-block !important; /* Чтобы линия была по размеру текста */
+  padding-bottom: 4px !important;
+}
+
+/* Линии: Видны изначально, исчезают при наведении */
+.vlna-footer-main h4::after,
+.vlna-footer-main .uagb-heading-text::after,
+.vlna-footer-title h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #b58172;
+  opacity: 1; /* Видны по умолчанию */
+  transition: opacity 0.4s ease-in-out;
+}
+
+/* Исчезновение при наведении на колонку */
+.vlna-footer-col:hover h4::after,
+.vlna-footer-col:hover .uagb-heading-text::after,
+.vlna-footer-col:hover .vlna-footer-title h1::after {
+  opacity: 0;
+}
+
+/* 4. Название сайта (Первая колонка) — Фикс ширины линии */
+.vlna-footer-title {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin-top: 5px !important;
+  margin-bottom: 10px !important;
+}
+
+/* Текст описания под названием сайта */
+.vlna-footer-col p {
+  margin-top: 10px !important;
+  font-size: 0.9rem !important;
+  line-height: 1.4 !important;
+}
+
+/* 5. Списки (Icon List) */
+.vlna-footer-col .uagb-icon-list__wrap {
+  gap: 4px !important; /* Еще плотнее */
+}
+
+/* 6. Copyright Bar */
+.vlna-footer-bottom {
+  background-color: var(--wp--preset--color--contrast) !important;
+  border-top: 1px solid var(--wp--preset--color--secondary) !important;
+  padding: 10px 4% !important;
+}
+
+.vlna-footer-bottom .vlna-footer-copy {
+  font-size: 0.75rem !important;
+  margin: 0 !important;
+}
+
+/* Адаптивность */
+@media (max-width: 968px) {
+  .uagb-icon-list__wrap {
+    justify-content: center !important;
+  }
+}
+
+/* Что изменилось: инверсия анимации, усиленный ритм, и фикс ширины линии для названия сайта */

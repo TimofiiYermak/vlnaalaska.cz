@@ -1,0 +1,21 @@
+/* Обертка поиска */
+.vlna-sidebar-section .wp-block-search__inside-wrapper {
+    border: 1px solid #EFE4DA !important;
+    border-radius: 4px !important;
+    padding: 2px !important;
+}
+
+/* Поле ввода */
+.vlna-sidebar-section .wp-block-search__input {
+    background: #fff !important;
+    font-size: 0.85rem !important;
+    border: none !important;
+}
+
+/* Кнопка поиска */
+.vlna-sidebar-section .wp-block-search__button {
+    background-color: #B58172 !important;
+    color: #fff !important;
+    padding: 6px 12px !important;
+    border-radius: 2px !important;
+}
